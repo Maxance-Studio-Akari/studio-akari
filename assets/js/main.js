@@ -1,6 +1,6 @@
 /* Studio Akari — interactions communes à toutes les pages :
    menu mobile, barre de progression, apparitions au défilement,
-   scènes lumineuses d'attente des images, projecteur et filtres de la galerie. */
+   scènes lumineuses d'attente des images, projecteur, vidéos et visionneuse photo. */
 (function () {
   'use strict';
 
@@ -290,54 +290,38 @@
     });
   }
 
-  /* ---------- Filtres de la galerie ---------- */
-
-  function initFilters() {
-    var buttons = document.querySelectorAll('[data-filter]');
-    if (!buttons.length) return;
-    var items = document.querySelectorAll('[data-cat]');
-    buttons.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var f = btn.getAttribute('data-filter');
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
-        items.forEach(function (it) {
-          var show = f === 'all' || it.getAttribute('data-cat') === f;
-          var wasHidden = it.hidden;
-          it.hidden = !show;
-          if (show && wasHidden) reveal.observe(it);
-        });
-      });
-    });
-  }
-
-  /* ---------- Vidéos (page Clients) : lecture au clic, une seule à la fois ---------- */
+  /* ---------- Vidéos : vignette légère, lecture au clic, une seule à la fois ---------- */
 
   function initReels() {
     var videos = document.querySelectorAll('.reel__video');
     videos.forEach(function (video) {
       var reel = video.closest('.reel');
       var btn = reel.querySelector('.reel__play');
-      // Le bouton doré remplace les commandes du navigateur jusqu'à la première lecture
-      if (btn) video.controls = false;
-      if (btn) btn.addEventListener('click', function () {
+      if (!btn) return;
+      // La vignette et le bouton doré remplacent les commandes du navigateur jusqu'à la lecture ;
+      // le fichier vidéo n'est téléchargé qu'au clic (preload="none").
+      video.controls = false;
+      btn.addEventListener('click', function () {
+        reel.classList.add('is-playing');
+        video.controls = true;
         var p = video.play();
-        if (p && p.catch) p.catch(function () {});
+        if (p && p.catch) p.catch(function () { reel.classList.remove('is-playing'); });
       });
       video.addEventListener('play', function () {
-        video.controls = true;
         reel.classList.add('is-playing');
+        video.controls = true;
         videos.forEach(function (other) { if (other !== video) other.pause(); });
       });
-      // En fin de lecture, on revient à l'image d'aperçu
+      // En fin de lecture, on revient à la vignette
       video.addEventListener('ended', function () {
         reel.classList.remove('is-playing');
         video.controls = false;
-        video.load();
+        video.currentTime = 0;
       });
     });
   }
 
-  /* ---------- Visionneuse des photos d'annonces (page Clients) ---------- */
+  /* ---------- Visionneuse des photos de reportage ---------- */
 
   function initLightbox() {
     var box = document.querySelector('.lightbox');
@@ -399,7 +383,6 @@
     initReveal();
     initMedia();
     if (!reduced) initSpotlight();
-    initFilters();
     initReels();
     initLightbox();
   }

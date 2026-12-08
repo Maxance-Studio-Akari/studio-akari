@@ -1,26 +1,50 @@
 # Studio Akari — site vitrine
 
-Site de Studio Akari, agence de production photo et vidéo à Poitiers, réalisé à partir de la maquette Claude Design (« Studio Akari website design »). Adresse prévue : **https://studio-akari.fr**, hébergement **OVHcloud**.
+Site de Studio Akari, studio de création à Poitiers (photos et vidéos pour l'immobilier et les entreprises), réalisé à partir de la maquette Claude Design (« Studio Akari website design »). Adresse prévue : **https://studio-akari.fr**, hébergement **OVHcloud**.
 
 Le site est **statique** : de simples fichiers HTML, CSS et JavaScript, sans outil de compilation ni dépendance.
 
+**Objectif commercial** : obtenir des demandes de rappel qualifiées. Le visiteur découvre les réalisations, comprend les prestations et leur budget de départ, laisse son prénom et son numéro ; Maxance le rappelle et lui envoie un devis personnalisé.
+
 ## Pages
 
-| Fichier | Page |
+| Fichier | Menu | Contenu |
+| --- | --- | --- |
+| `index.html` | Accueil | Premier écran (vidéo du mandat de Châtellerault), deux entrées (immobilier / entreprise), réalisation à la une, 5 prestations, déroulement d'un projet, le studio et l'équipe, dernier appel « Être rappelé par Maxance » |
+| `clients.html` | Réalisations | Portfolio immobilier : fiche Châtellerault (vidéo + photos), autres visites filmées et reportages photo, deux actions finales |
+| `formules.html` | Nos prestations | 5 familles de prestations avec prix de départ et boutons contextualisés, formulaire « Parlons de votre projet » (`#contact`) |
+| `mentions-legales.html` | — | Mentions légales et politique de confidentialité |
+| `404.html` | — | Page affichée pour une adresse inexistante |
+
+Le bouton doré « Parler de mon projet » (en-tête et menu mobile) mène au formulaire ; le numéro de téléphone reste cliquable dans l'en-tête, le menu mobile, le formulaire et le pied de page.
+
+## Liens directs pour la prospection et les publicités
+
+| Destination | Lien |
 | --- | --- |
-| `index.html` | Accueil / Le studio : hero, bandeau des savoir-faire, « 明かり », équipe (« Qui sommes-nous ? »), prestations vidéo et photo, méthode |
-| `clients.html` | Clients & réalisations : immobilier, vidéos immobilières, annonces mises en valeur, entreprises & PME, formats, galerie filtrable |
-| `formules.html` | Les 3 offres (Reportage photo, Pack Shorts / Réseaux sociaux, Film promotionnel — sur devis) et formulaire de demande de devis |
-| `mentions-legales.html` | Mentions légales et politique de confidentialité |
-| `404.html` | Page affichée pour une adresse inexistante |
+| Projet de Châtellerault (photos + vidéo) | https://studio-akari.fr/clients.html#chatellerault |
+| Prestations immobilières | https://studio-akari.fr/formules.html#immobilier |
+| Vidéos courtes et films d'entreprise | https://studio-akari.fr/formules.html#entreprises |
+| Gestion des réseaux sociaux | https://studio-akari.fr/formules.html#reseaux-sociaux |
+| Sites vitrines | https://studio-akari.fr/formules.html#site-vitrine |
+| Shooting photo/vidéo | https://studio-akari.fr/formules.html#shooting |
+| Formulaire de rappel | https://studio-akari.fr/formules.html#contact |
+
+Pour ouvrir le formulaire avec une prestation déjà indiquée, ajoutez `?projet=…` avant `#contact` : `immobilier`, `video-immobiliere`, `reportage-photo`, `videos-courtes`, `film-entreprise`, `reseaux-sociaux`, `site-vitrine`, `shooting`. Exemple : https://studio-akari.fr/formules.html?projet=reseaux-sociaux#contact
+
+Anciens liens conservés : `clients.html#immobilier` (haut du portfolio), `#realisations` (autres réalisations), `#entreprises` (redirigé vers `formules.html#entreprises`), `#videos`, `#annonces` ; `formules.html#offres`, `#offre-photo` (→ reportage photo immobilier), `#offre-shorts` (→ vidéos courtes), `#offre-film` (→ film d'entreprise), `#contact` ; `index.html#studio`, `#equipe`, `#prestations`, `#methode`. Les paramètres `?service=video|photo`, `?offre=photo|shorts|film`, `?secteur=immobilier` et `?formule=…` présélectionnent la prestation correspondante dans le formulaire.
+
+## Tarifs publics
+
+Seuls les prix d'entrée suivants sont publiés (« À partir de », hors taxes, avec leur unité) : vidéo immobilière 320 € HT pour une vidéo à l'unité ; reportage photo immobilier sur devis ; vidéo courte 160 € HT ; film de présentation 800 € HT ; gestion des réseaux sociaux 240 € HT par mois ; site vitrine 900 € HT ; shooting 250 € HT la demi-journée. La grille complète reste interne : ne pas publier de grille par quantité, de remises, de prix d'options ni de simulateur, y compris dans un élément masqué ou dans le JavaScript.
 
 ## Organisation des fichiers
 
 ```
 assets/
   css/style.css      Toute la mise en forme (couleurs de la charte en haut du fichier)
-  js/main.js         Menu mobile, barre de progression, animations, filtres de la galerie
-  js/contact.js      Formulaire de devis (page formules.html uniquement)
+  js/main.js         Menu mobile, barre de progression, animations, vidéos, visionneuse photo
+  js/contact.js      Formulaire « Parlons de votre projet » (page formules.html uniquement)
   fonts/             Polices Archivo et Noto Serif JP, hébergées avec le site
   img/               Logo, icônes et image de partage sur les réseaux sociaux
 .htaccess            Réglages du serveur OVH : https, redirection www, page 404, cache
@@ -29,11 +53,7 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Le site est prêt à être mis en ligne : photos du studio et de l'équipe en place, offres et réseaux sociaux à jour, mentions légales complètes (d'après le Kbis), formulaire branché sur Formspree, réglages OVH.
-
-Plus tard, quand vous le souhaiterez :
-
-- afficher des tarifs (aujourd'hui toutes les offres sont « Sur devis »), dans les cartes de `formules.html` (`<span class="plan__price">`).
+Prêt pour validation de l'aperçu. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
 
 ## Réseaux sociaux
 
@@ -49,20 +69,17 @@ python3 -m http.server 8000
 
 puis ouvrez http://localhost:8000.
 
-## Formulaire de demande de devis (Formspree)
+## Formulaire « Parlons de votre projet » (Formspree)
 
-Le formulaire de `formules.html` est relié au formulaire Formspree `xrpeoqlb` (`https://formspree.io/f/xrpeoqlb`) :
+Le formulaire de `formules.html#contact` est relié au formulaire Formspree `xrpeoqlb` (`https://formspree.io/f/xrpeoqlb`).
 
-- **avec JavaScript** (cas normal), `assets/js/contact.js` vérifie les champs, envoie la demande en arrière-plan et affiche le message « Merci … » sans quitter la page ;
-- **sans JavaScript**, le navigateur envoie directement le formulaire à Formspree (attribut `action`).
+- **Parcours principal — être rappelé** : prénom et téléphone obligatoires, quelques mots facultatifs ; bouton « Demander mon rappel ».
+- **Parcours alternatif** : le lien « Je préfère être contacté par e-mail » demande le prénom et l'e-mail (téléphone facultatif) ; bouton « Envoyer ma demande ».
+- **Prestation d'origine** : quand le visiteur arrive depuis un bouton de prestation, le formulaire affiche « Votre projet : … » (modifiable). Maxance la reçoit dans le champ `projet` et dans l'objet de l'e-mail (ex. « Demande de rappel — Gestion des réseaux sociaux — Camille »).
+- **Confirmation** affichée seulement après une réponse positive de Formspree. En cas d'échec, les champs sont conservés, un bouton « Réessayer l'envoi » et les coordonnées directes s'affichent.
+- **Anti-spam** : champ piège `_gotcha`. **Sans JavaScript**, le formulaire est envoyé directement à Formspree en mode rappel.
 
-Chaque demande arrive sur `contact@studio-akari.fr` avec : nom, entreprise, email, téléphone, ville, profil, prestations, offre choisie, mode de contact, créneau de rappel et description du projet. Le bouton « Répondre » de votre messagerie écrit directement au client. Le champ piège `_gotcha` filtre les robots.
-
-**Premier test après la mise en ligne** : envoyez une demande depuis https://studio-akari.fr/formules.html. Si elle n'arrive pas, regardez dans votre espace Formspree (onglet *Submissions*), puis vos courriers indésirables. Si le site affiche « L'envoi n'a pas abouti », vérifiez dans les réglages du formulaire Formspree que la protection reCAPTCHA est désactivée : elle peut bloquer les envois faits en arrière-plan.
-
-Pour changer de formulaire Formspree, remplacez `xrpeoqlb` dans les attributs `action` et `data-endpoint` de la balise `<form>`. Si `data-endpoint` est vidé, le bouton ouvre la messagerie du visiteur avec un email pré-rempli.
-
-Les liens des autres pages pré-remplissent le formulaire : `formules.html?service=video#contact`, `?service=photo`, `?secteur=immobilier`, `?secteur=entreprise`, `?offre=photo`, `?offre=shorts`, `?offre=film`.
+**Premier test après la mise en ligne** : envoyez une demande depuis https://studio-akari.fr/formules.html#contact (mode rappel puis mode e-mail). Si elle n'arrive pas, regardez dans votre espace Formspree (onglet *Submissions*), puis vos courriers indésirables. Si le site affiche « L'envoi n'a pas abouti », vérifiez dans les réglages du formulaire Formspree que la protection reCAPTCHA est désactivée : elle peut bloquer les envois faits en arrière-plan.
 
 ## Mise en ligne sur OVHcloud
 
@@ -95,65 +112,26 @@ Ouvrez ensuite https://studio-akari.fr : vérifiez la navigation, le formulaire,
 - Créez la fiche [Google Business Profile](https://www.google.com/business/) de Studio Akari (Poitiers) en y indiquant l'adresse du site : c'est elle qui fait apparaître le studio dans les recherches locales et sur Google Maps.
 - Une fois le site vérifié en https, vous pouvez activer la ligne `Strict-Transport-Security` (commentée) dans `.htaccess`.
 
-## Photos du site
+## Photos et vidéos du site
 
-Les photos de Studio Akari sont dans `assets/img/photos/`, déclinées en plusieurs largeurs (le navigateur charge la plus adaptée à l'écran) :
+Seuls des contenus dont la provenance est confirmée sont publiés : les reportages réalisés pour Morgan Louis-Eugène, les photos du studio et les portraits de l'équipe.
 
 | Emplacement | Fichiers |
 | --- | --- |
-| Accueil — photo plein écran derrière « Révéler ce qui vous rend unique » (assombrie, réchauffée, avec grain) | `hero-studio-*.jpg` |
-| Accueil — « Le studio » (format portrait) | `studio-neon-*.jpg` |
-| Accueil — « Qui sommes-nous ? » : Morgan, Maxance, Titouan (portraits 4:5) | `equipe-morgan-*.jpg`, `equipe-maxance-*.jpg`, `equipe-titouan-*.jpg` |
-| Accueil — carte « Production vidéo » | `tournage-podcast-*.jpg` |
-| Accueil — carte « Reportage photo » | `studio-plateau-*.jpg` |
-| Formules & contact — fond du formulaire (photo de l'ordinateur prolongée en haut et en bas par un reflet flouté, sans déformation ; version allongée pour téléphone) | `contact-fond-*.jpg`, `contact-fond-mobile-800.jpg` |
-| Clients — bandeau « L'immobilier, notre terrain d'expertise » | `presentation-clients-*.jpg` |
-| Clients — galerie « Immobilier » | `interieur-salon-*.jpg` |
-| Clients — galerie « Portrait » | `portrait-bureau-*.jpg` |
-| Clients — galerie « Drone » | `drone-demeure-*.jpg` |
-| Clients — galerie « Entreprise » | `film-entreprise-*.jpg` |
-| Clients — galerie « Événementiel » | `evenement-reception-*.jpg` |
-| Clients — galerie « Produit » | `produit-parfum-*.jpg` |
+| Accueil, Réalisations — vidéo de Châtellerault (vignette de nuit / vignette vue aérienne) | `assets/videos/chatellerault.mp4`, `chatellerault-apercu-*.jpg`, `chatellerault-vue-aerienne-apercu-*.jpg` |
+| Réalisations — visites filmées de Château-Larcher (217 m²) et de Poitiers (longère, 181 m²) | `assets/videos/chateau-larcher.*`, `assets/videos/poitiers.*` |
+| Accueil, Réalisations, Nos prestations — reportage photo de Châtellerault | `assets/img/annonces/chatellerault-1…5-*.jpg` |
+| Réalisations — reportages photo de Jaunay-Marigny (160 m²) et de Poitiers (maison de maître, 209 m²) | `assets/img/annonces/jaunay-marigny-*.jpg`, `assets/img/annonces/poitiers-*.jpg` |
+| Accueil — le studio (salle de rendez-vous) | `assets/img/photos/studio-salle-*.jpg` |
+| Accueil — l'équipe ; formulaire — portrait de Maxance | `assets/img/photos/equipe-*.jpg` |
+| Nos prestations — shooting (plateau du studio) | `assets/img/photos/studio-plateau-*.jpg` |
+| Nos prestations — fond du formulaire | `assets/img/photos/contact-fond-*.jpg` |
 
-Pour changer une photo :
+Les vidéos (720 × 1280, H.264) ne se chargent qu'au clic ; avant, une vignette légère (360, 540 ou 720 px selon l'écran) s'affiche. La vidéo de Poitiers (longère) et les photos de Poitiers (maison de maître) concernent **deux biens différents**, de même que Château-Larcher et Jaunay-Marigny : ne pas les regrouper.
 
-1. Exportez-la en JPG (2000 px de large environ pour les grandes images, 1200 px pour les autres) dans `assets/img/photos/`.
-2. Dans la page, remplacez le chemin dans les attributs `src` et `srcset` de la balise `<img>` correspondante (ou supprimez `srcset` et ne gardez que `src`).
-3. Pour recadrer, modifiez `--pos` dans l'attribut `style` de l'image (`--pos: 50% 30%` montre davantage le haut, `--pos: 20% 50%` davantage la gauche). `--pos-sm` permet un cadrage propre aux téléphones. La photo du haut de l'accueil est un cas à part : son cadrage est calculé dans `style.css` (section « Accueil : hero plein écran ») pour que l'enseigne Studio Akari reste visible au-dessus du titre ; si vous changez cette photo, ces valeurs sont à recalculer.
+Chaque photo de reportage existe en 400, 800 et 1500 px ; un clic ouvre la visionneuse plein écran. **Quand un bien est vendu**, son annonce disparaît d'efficity : retirez le lien « L'annonce » de sa fiche dans `clients.html`.
 
-Tant qu'une photo n'est pas chargée, une « scène lumineuse » animée aux couleurs du studio s'affiche à sa place, comme dans la maquette.
-
-## Vidéos immobilières (page Clients)
-
-Les vidéos sont dans `assets/videos/`, avec pour chacune son image d'aperçu :
-
-| Bien | Vidéo | Aperçu |
-| --- | --- | --- |
-| Châtellerault — maison rénovée de 251 m² | `chatellerault.mp4` | `chatellerault-apercu.jpg` |
-| Château-Larcher — maison familiale de 217 m² | `chateau-larcher.mp4` | `chateau-larcher-apercu.jpg` |
-| Poitiers — longère en pierre de 181 m² | `poitiers.mp4` | `poitiers-apercu.jpg` |
-
-Elles sont converties pour le web (vertical 720 × 1280, H.264, lecture qui démarre avant la fin du téléchargement) : 9 à 19 Mo chacune. Une vidéo ne se charge que lorsque le visiteur clique dessus.
-
-Chaque carte renvoie vers la publication Instagram, la visite 360° Matterport et l'annonce efficity. **Quand un bien est vendu**, l'annonce disparaît d'efficity : retirez alors le lien « Voir l'annonce » de sa carte dans `clients.html`, ou remplacez-le par la mention « Vendu ».
-
-Pour ajouter une vidéo : exportez-la en vertical (1080 × 1920 ou 720 × 1280, H.264), placez-la dans `assets/videos/` avec une image d'aperçu JPEG, puis copiez un bloc `<li class="reel">` existant dans `clients.html` et adaptez les noms de fichiers, textes et liens.
-
-**Mise en ligne** : le dossier `assets/videos` pèse près de 50 Mo. Une fois envoyé chez OVH, inutile de le renvoyer à chaque mise à jour du site : dans FileZilla, choisissez « Écraser si la source est plus récente » ou décochez ce dossier.
-
-## Annonces mises en valeur (page Clients)
-
-Trois annonces de Morgan Louis-Eugène sur efficity, chacune avec 5 photos du reportage (bandeau « À VENDRE » conservé) :
-
-| Bien | Photos |
-| --- | --- |
-| Châtellerault — maison rénovée de 251 m² | `assets/img/annonces/chatellerault-1…5-*.jpg` |
-| Jaunay-Marigny — maison rénovée de 160 m² (exclusivité) | `assets/img/annonces/jaunay-marigny-1…5-*.jpg` |
-| Poitiers — maison de maître de 209 m² (exclusivité, bien prestige) | `assets/img/annonces/poitiers-1…5-*.jpg` |
-
-Chaque photo existe en 400, 800 et 1500 px de large. La première est la grande photo de la carte ; un clic sur n'importe quelle photo ouvre la visionneuse plein écran (flèches, clavier, balayage au doigt).
-
-**Quand un bien est vendu** : dans `clients.html`, remplacez `En vente` par `Vendu` dans la carte (`<span class="annonce__status">`) et retirez le bouton « Voir l'annonce », qui ne mènerait plus nulle part. Les prix ne sont volontairement pas affichés.
+**Mise en ligne** : le dossier `assets/videos` pèse près de 50 Mo. Une fois envoyé chez OVH, inutile de le renvoyer à chaque mise à jour, sauf quand une vignette change.
 
 ## Modifier les couleurs ou les textes
 

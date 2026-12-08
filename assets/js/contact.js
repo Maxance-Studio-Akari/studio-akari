@@ -1,8 +1,9 @@
-/* Studio Akari — formulaire de demande de devis (page Formules & contact).
-   - pré-remplissage depuis les liens des autres pages (?service=, ?offre=, ?secteur=)
-   - choix d'une offre (Reportage photo, Pack Shorts, Film promotionnel) depuis les cartes
-   - validation, puis envoi en arrière-plan à Formspree (adresse dans data-endpoint),
-     ou ouverture de la messagerie du visiteur si aucun service n'est configuré. */
+/* Studio Akari — formulaire « Parlons de votre projet » (page Nos prestations).
+   - Parcours principal : être rappelé (prénom + téléphone, message facultatif).
+   - Parcours alternatif : être contacté par e-mail (prénom + e-mail, téléphone facultatif).
+   - Prestation d'origine reprise depuis les boutons (?projet=… ou data-projet) et modifiable.
+   - Envoi en arrière-plan à Formspree ; confirmation seulement après une réponse positive,
+     champs conservés et nouvelle tentative possible en cas d'échec. */
 (function () {
   'use strict';
 
@@ -10,235 +11,250 @@
   if (!form) return;
   form.noValidate = true;
 
-  // Offres de la page : libellé envoyé avec la demande et prestation cochée automatiquement
-  var OFFRES = {
-    photo: { label: 'Reportage photo', service: 'photo' },
-    shorts: { label: 'Pack Shorts / Réseaux sociaux', service: 'video' },
-    film: { label: 'Film promotionnel', service: 'video' }
-  };
-  var ERRORS = { nom: 'e-nom', email: 'e-email', telephone: 'e-tel', consentement: 'e-consent' };
   var PHONE = '06 86 75 14 38';
+  var PHONE_HREF = 'tel:+33686751438';
+  var EMAIL = 'contact@studio-akari.fr';
+
+  // Anciens liens encore en circulation (?service=, ?offre=, ?secteur=, ?formule=) → prestation actuelle
+  var LEGACY = {
+    service: { video: 'video-immobiliere', photo: 'reportage-photo' },
+    offre: { photo: 'reportage-photo', shorts: 'videos-courtes', film: 'film-entreprise' },
+    secteur: { immobilier: 'immobilier' },
+    formule: { production: 'video-immobiliere', reportage: 'reportage-photo', complete: 'immobilier' }
+  };
+
+  var MODES = {
+    call: { value: 'Rappel téléphonique', title: 'Être rappelé par Maxance', submit: 'Demander mon rappel',
+            toggle: 'Je préfère être contacté par e-mail', subject: 'Demande de rappel' },
+    email: { value: 'Réponse par e-mail', title: 'Être contacté par e-mail', submit: 'Envoyer ma demande',
+             toggle: 'Je préfère être rappelé', subject: 'Demande par e-mail' }
+  };
 
   var reduced = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var success = document.querySelector('[data-form-success]');
+  var select = form.elements.projet;
+  var pill = form.querySelector('[data-projet-pill]');
+  var pillLabel = form.querySelector('[data-projet-label]');
+  var projetField = form.querySelector('[data-projet-field]');
+  var editBtn = form.querySelector('[data-projet-edit]');
+  var telLabel = form.querySelector('[data-tel-label]');
+  var emailField = form.querySelector('[data-field-email]');
+  var toggle = form.querySelector('[data-mode-toggle]');
+  var title = form.querySelector('[data-mode-title]');
+  var submitBtn = form.querySelector('[data-submit]');
   var statusEl = form.querySelector('[data-form-status]');
-  var pill = form.querySelector('[data-offre-pill]');
-  var pillLabel = form.querySelector('[data-offre-label]');
-  var callOnly = form.querySelector('[data-call-only]');
-  var phoneLabel = form.querySelector('[data-phone-label]');
-  var submitBtn = form.querySelector('[type="submit"]');
-  var submitHTML = submitBtn.innerHTML;
+  var success = document.querySelector('[data-form-success]');
+  var mode = 'call';
 
   function val(name) { return (form.elements[name].value || '').trim(); }
-  function checked(name) {
-    return Array.prototype.filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; });
+  function digits(s) { return s.replace(/\D/g, ''); }
+
+  /* ---------- Prestation d'origine ---------- */
+
+  function optionFor(key) {
+    return select.querySelector('option[data-key="' + key + '"]');
   }
-  function isCall() {
-    var r = checked('contact')[0];
-    return !r || r.getAttribute('data-mode') !== 'email';
+
+  function showPill() {
+    var label = select.value;
+    pillLabel.textContent = label ? label.charAt(0).toLowerCase() + label.slice(1) : '';
+    pill.hidden = !label || !projetField.hidden;
   }
 
-  /* ---------- Mode de contact ---------- */
-
-  function applyMode() {
-    var call = isCall();
-    callOnly.hidden = !call;
-    callOnly.disabled = !call; // le créneau n'est pas envoyé si on répond par email
-    phoneLabel.textContent = call ? 'Téléphone *' : 'Téléphone';
-    if (!call) setError('telephone', '');
+  function setProjet(key) {
+    var opt = optionFor(key);
+    if (!opt) return false;
+    select.value = opt.value;
+    projetField.hidden = true;
+    editBtn.setAttribute('aria-expanded', 'false');
+    showPill();
+    return true;
   }
-  form.querySelectorAll('input[name="contact"]').forEach(function (r) { r.addEventListener('change', applyMode); });
 
-  /* ---------- « Vous êtes » : un second clic désélectionne ---------- */
-
-  var profils = form.querySelectorAll('[data-deselectable] input[type="radio"]');
-  function syncProfils() { profils.forEach(function (r) { r.setAttribute('data-was', r.checked ? '1' : ''); }); }
-  profils.forEach(function (r) {
-    r.addEventListener('click', function () {
-      if (r.getAttribute('data-was') === '1') r.checked = false;
-      syncProfils();
-    });
+  editBtn.addEventListener('click', function () {
+    projetField.hidden = false;
+    pill.hidden = true;
+    editBtn.setAttribute('aria-expanded', 'true');
+    select.focus();
   });
 
-  /* ---------- Offre choisie ---------- */
-
-  function checkService(key) {
-    var box = form.querySelector('input[name="prestations"][data-key="' + key + '"]');
-    if (box) box.checked = true;
-  }
-
-  function setOffre(key) {
-    var offre = OFFRES[key];
-    form.elements.offre.value = offre ? offre.label : '';
-    pillLabel.textContent = offre ? offre.label : '';
-    pill.hidden = !offre;
-    if (offre) checkService(offre.service);
-  }
-  form.querySelector('[data-clear-offre]').addEventListener('click', function () { setOffre(null); });
-
-  document.querySelectorAll('[data-offre]').forEach(function (link) {
+  // Boutons des prestations de cette page : on choisit la prestation sans recharger la page
+  document.querySelectorAll('[data-projet]').forEach(function (link) {
     link.addEventListener('click', function (e) {
+      if (!setProjet(link.getAttribute('data-projet'))) return;
       e.preventDefault();
-      setOffre(link.getAttribute('data-offre'));
+      try { history.replaceState(null, '', '?projet=' + link.getAttribute('data-projet') + '#contact'); } catch (err) {}
       document.getElementById('contact').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+      form.elements.prenom.focus({ preventScroll: true });
     });
   });
 
-  /* ---------- Pré-remplissage depuis l'adresse ---------- */
+  /* ---------- Mode de réponse ---------- */
+
+  function setMode(m) {
+    mode = m;
+    var M = MODES[m];
+    var email = m === 'email';
+    form.elements.mode.value = M.value;
+    title.textContent = M.title;
+    submitBtn.textContent = M.submit;
+    toggle.textContent = M.toggle;
+    emailField.hidden = !email;
+    form.elements.email.disabled = !email;   // non envoyé en mode rappel
+    form.elements.email.required = email;
+    form.elements.telephone.required = !email;
+    telLabel.textContent = email ? 'Votre numéro de téléphone (facultatif)' : 'Votre numéro de téléphone *';
+    setError('telephone', '');
+    setError('email', '');
+  }
+  toggle.addEventListener('click', function () {
+    setMode(mode === 'call' ? 'email' : 'call');
+    (mode === 'email' ? form.elements.email : form.elements.telephone).focus();
+  });
 
   function readQuery() {
     var q;
     try { q = new URLSearchParams(window.location.search); } catch (e) { return; }
-    checkService(q.get('service'));
-    if (OFFRES[q.get('offre')]) setOffre(q.get('offre'));
-    var profil = form.querySelector('input[name="profil"][data-key="' + q.get('secteur') + '"]');
-    if (profil) profil.checked = true;
+    if (q.get('mode') === 'email') setMode('email');
+    if (q.get('projet') && setProjet(q.get('projet'))) return;
+    Object.keys(LEGACY).some(function (param) {
+      var key = LEGACY[param][q.get(param)];
+      return key ? setProjet(key) : false;
+    });
   }
 
   /* ---------- Validation ---------- */
+
+  var ERRORS = { prenom: 'e-prenom', telephone: 'e-tel', email: 'e-email' };
 
   function setError(name, msg) {
     var el = document.getElementById(ERRORS[name]);
     if (el) el.textContent = msg || '';
     var input = form.elements[name];
-    if (input) {
-      if (msg) input.setAttribute('aria-invalid', 'true');
-      else input.removeAttribute('aria-invalid');
-    }
+    if (msg) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
   }
-
   form.addEventListener('input', function (e) { if (ERRORS[e.target.name]) setError(e.target.name, ''); });
-  form.addEventListener('change', function (e) { if (ERRORS[e.target.name]) setError(e.target.name, ''); });
 
   function validate() {
     var errors = {};
-    if (!val('nom')) errors.nom = 'Indiquez votre nom.';
-    if (!/^\S+@\S+\.\S+$/.test(val('email'))) errors.email = 'Adresse email invalide.';
-    if (isCall() && val('telephone').replace(/\D/g, '').length < 10) errors.telephone = 'Un numéro est nécessaire pour vous rappeler.';
-    if (!form.elements.consentement.checked) errors.consentement = 'Merci de cocher cette case pour envoyer votre demande.';
+    var tel = digits(val('telephone'));
+    if (!val('prenom')) errors.prenom = 'Indiquez votre prénom.';
+    if (mode === 'call' && tel.length < 10) errors.telephone = 'Indiquez un numéro de téléphone pour être rappelé.';
+    if (mode === 'email' && tel.length > 0 && tel.length < 10) errors.telephone = 'Ce numéro semble incomplet.';
+    if (mode === 'email' && !/^\S+@\S+\.\S+$/.test(val('email'))) errors.email = 'Indiquez une adresse e-mail valide.';
     Object.keys(ERRORS).forEach(function (k) { setError(k, errors[k]); });
-    var first = Object.keys(ERRORS).filter(function (k) { return errors[k]; })[0];
+    var first = ['prenom', 'telephone', 'email'].filter(function (k) { return errors[k]; })[0];
     if (first) form.elements[first].focus();
     return !first;
   }
 
   /* ---------- Envoi ---------- */
 
-  function summary() {
-    var lines = [];
-    function add(label, v) { if (v) lines.push(label + ' : ' + v); }
-    add('Nom', val('nom'));
-    add('Entreprise / agence', val('entreprise'));
-    add('Email', val('email'));
-    add('Téléphone', val('telephone'));
-    add('Ville du projet', val('ville'));
-    add('Profil', (checked('profil')[0] || {}).value);
-    add('Prestations', checked('prestations').map(function (i) { return i.value; }).join(', '));
-    add('Offre', form.elements.offre.value);
-    add('Contact souhaité', isCall() ? 'Rappel téléphonique (' + checked('creneau')[0].value + ')' : 'Réponse par email');
-    if (val('projet')) lines.push('', 'Projet :', val('projet'));
-    return lines.join('\n');
-  }
-
-  function openMail() {
-    var subject = 'Demande de devis — ' + val('nom');
-    window.location.href = 'mailto:' + form.getAttribute('data-mailto') +
-      '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(summary());
-  }
-
   function link(href, text) {
     var a = document.createElement('a');
     a.href = href;
     a.textContent = text;
-    a.style.textDecoration = 'underline';
     return a;
   }
 
-  function showSuccess(viaMail) {
-    var first = val('nom').split(/\s+/)[0] || '';
-    success.querySelector('[data-success-title]').textContent = first ? 'Merci ' + first + '.' : 'Merci.';
+  function showFailure() {
+    statusEl.textContent = '';
+    var p1 = document.createElement('p');
+    p1.textContent = 'L’envoi n’a pas abouti. Vos informations sont conservées : vous pouvez réessayer.';
+    var retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn--sm btn--outline form__retry';
+    retry.textContent = 'Réessayer l’envoi';
+    retry.addEventListener('click', function () {
+      if (form.requestSubmit) form.requestSubmit(); else submitBtn.click();
+    });
+    var p2 = document.createElement('p');
+    p2.appendChild(document.createTextNode('Vous pouvez aussi appeler le studio au '));
+    p2.appendChild(link(PHONE_HREF, PHONE));
+    p2.appendChild(document.createTextNode(' ou écrire à '));
+    p2.appendChild(link('mailto:' + EMAIL, EMAIL));
+    p2.appendChild(document.createTextNode('.'));
+    statusEl.appendChild(p1);
+    statusEl.appendChild(retry);
+    statusEl.appendChild(p2);
+    statusEl.hidden = false;
+  }
 
-    var slot = checked('creneau')[0];
-    var next = isCall()
-      ? 'nous vous rappelons ' + (slot ? slot.getAttribute('data-phrase') : '') + ' au ' + val('telephone') + '.'
-      : "nous vous répondons par email à l'adresse " + val('email') + '.';
-
-    var text = success.querySelector('[data-success-text]');
-    text.textContent = '';
-    if (viaMail) {
-      text.appendChild(document.createTextNode("Votre messagerie s'ouvre avec votre demande pré-remplie : il vous suffit de l'envoyer. Dès réception, " + next + ' Rien ne s\'est ouvert ? Écrivez-nous à '));
-      text.appendChild(link('mailto:' + form.getAttribute('data-mailto'), form.getAttribute('data-mailto')));
-      text.appendChild(document.createTextNode(' ou appelez le '));
-      text.appendChild(link('tel:+33686751438', PHONE));
-      text.appendChild(document.createTextNode('.'));
-    } else {
-      text.textContent = 'Votre demande a bien été transmise. ' + next.charAt(0).toUpperCase() + next.slice(1);
-    }
-
+  function showSuccess() {
+    var first = val('prenom');
+    success.querySelector('[data-success-title]').textContent = first ? 'C’est noté, ' + first + '.' : 'C’est noté.';
+    success.querySelector('[data-success-text]').textContent = mode === 'call'
+      ? 'Merci, votre demande de rappel a bien été transmise à Maxance. Il vous appellera au ' + val('telephone') + '.'
+      : 'Merci, votre demande a bien été transmise à Maxance. Il vous répondra par e-mail à l’adresse ' + val('email') + '.';
     form.hidden = true;
     success.hidden = false;
     success.focus();
   }
 
-  function showStatus() {
-    statusEl.textContent = '';
-    statusEl.appendChild(document.createTextNode("L'envoi n'a pas abouti. Réessayez dans un instant, ou contactez-nous au "));
-    statusEl.appendChild(link('tel:+33686751438', PHONE));
-    statusEl.appendChild(document.createTextNode(' ou à '));
-    statusEl.appendChild(link('mailto:' + form.getAttribute('data-mailto'), form.getAttribute('data-mailto')));
-    statusEl.appendChild(document.createTextNode('.'));
-    statusEl.hidden = false;
+  function payload() {
+    var data = new FormData(form);
+    var projet = select.value || 'Non précisé';
+    data.set('projet', projet);
+    data.set('mode', MODES[mode].value);
+    data.set('_subject', MODES[mode].subject + ' — ' + projet + ' — ' + val('prenom'));
+    if (!val('telephone')) data.delete('telephone');
+    if (mode !== 'email' || !val('email')) data.delete('email');
+    if (!val('message')) data.delete('message');
+    return data;
   }
 
+  var sending = false;
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    if (sending) return;
     statusEl.hidden = true;
     if (!validate()) return;
 
-    // Champ piège rempli : envoi d'un robot, on l'ignore discrètement.
-    if (form.elements._gotcha.value) { showSuccess(false); return; }
+    // Champ piège rempli : envoi d'un robot, ignoré discrètement.
+    if (form.elements._gotcha.value) { showSuccess(); return; }
 
     var endpoint = (form.getAttribute('data-endpoint') || '').trim();
-    if (!endpoint) { openMail(); showSuccess(true); return; }
+    if (!endpoint) { showFailure(); return; }
 
-    // Les prestations cochées sont regroupées sur une seule ligne dans l'email reçu.
-    var data = new FormData(form);
-    var prestations = data.getAll('prestations');
-    data.delete('prestations');
-    if (prestations.length) data.append('prestations', prestations.join(', '));
-
+    sending = true;
+    var label = submitBtn.textContent;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Envoi en cours…';
-    fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+    fetch(endpoint, { method: 'POST', body: payload(), headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (res.ok) return showSuccess(false);
+        if (res.ok) return showSuccess();
         return res.json().catch(function () { return {}; }).then(function (body) {
-          // Formspree répond { errors: [{ field, message }] } : une adresse refusée s'affiche sous son champ.
+          // Formspree signale une adresse refusée : on l'indique sous le champ.
           var badEmail = (body.errors || []).some(function (er) { return er.field === 'email'; });
-          if (!badEmail) throw new Error('HTTP ' + res.status);
-          setError('email', 'Adresse email invalide.');
-          form.elements.email.focus();
+          if (badEmail && mode === 'email') {
+            setError('email', 'Indiquez une adresse e-mail valide.');
+            form.elements.email.focus();
+            return;
+          }
+          throw new Error('HTTP ' + res.status);
         });
       })
-      .catch(showStatus)
+      .catch(showFailure)
       .then(function () {
+        sending = false;
         submitBtn.disabled = false;
-        submitBtn.innerHTML = submitHTML;
+        submitBtn.textContent = label;
       });
   });
 
   success.querySelector('[data-form-reset]').addEventListener('click', function () {
+    var keep = select.value;
     form.reset();
-    setOffre(null);
+    select.value = keep;
+    showPill();
     Object.keys(ERRORS).forEach(function (k) { setError(k, ''); });
-    applyMode();
-    syncProfils();
+    setMode(mode);
+    statusEl.hidden = true;
     success.hidden = true;
     form.hidden = false;
-    form.elements.nom.focus();
+    form.elements.prenom.focus();
   });
 
+  setMode('call');
   readQuery();
-  applyMode();
-  syncProfils();
 })();
