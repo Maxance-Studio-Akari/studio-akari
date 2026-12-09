@@ -1,0 +1,4 @@
+# Videos et fichiers intermediaires (trop lourds pour le depot)
+*.mp4
+work/
+__pycache__/
