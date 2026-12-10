@@ -20,7 +20,7 @@
     service: { video: 'video-immobiliere', photo: 'reportage-photo' },
     offre: { photo: 'reportage-photo', shorts: 'videos-courtes', film: 'film-entreprise' },
     secteur: { immobilier: 'immobilier' },
-    formule: { production: 'video-immobiliere', reportage: 'reportage-photo', complete: 'immobilier' }
+    formule: { production: 'video-immobiliere', reportage: 'reportage-photo', complete: 'photo-video' }
   };
 
   var MODES = {

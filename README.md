@@ -12,7 +12,7 @@ Le site est **statique** : de simples fichiers HTML, CSS et JavaScript, sans out
 | --- | --- | --- |
 | `index.html` | Accueil | Premier écran (vidéo du mandat de Châtellerault), deux entrées (immobilier / entreprise), réalisation à la une, 5 prestations, déroulement d'un projet, le studio et l'équipe, dernier appel « Être rappelé par Maxance » |
 | `clients.html` | Réalisations | Portfolio immobilier : fiche Châtellerault (vidéo + photos), autres visites filmées et reportages photo, deux actions finales |
-| `formules.html` | Nos prestations | 5 familles de prestations avec prix de départ et boutons contextualisés, formulaire « Parlons de votre projet » (`#contact`) |
+| `formules.html` | Nos prestations | 5 familles de prestations avec prix de départ et boutons contextualisés (immobilier : 3 offres + « Pour compléter votre reportage »), formulaire « Parlons de votre projet » (`#contact`) |
 | `mentions-legales.html` | — | Mentions légales et politique de confidentialité |
 | `404.html` | — | Page affichée pour une adresse inexistante |
 
@@ -23,20 +23,65 @@ Le bouton doré « Parler de mon projet » (en-tête et menu mobile) mène au fo
 | Destination | Lien |
 | --- | --- |
 | Projet de Châtellerault (photos + vidéo) | https://studio-akari.fr/clients.html#chatellerault |
-| Prestations immobilières | https://studio-akari.fr/formules.html#immobilier |
+| Prestations immobilières (3 offres) | https://studio-akari.fr/formules.html#immobilier |
+| Reportage photo immobilier | https://studio-akari.fr/formules.html#reportage-photo |
+| Vidéo immobilière | https://studio-akari.fr/formules.html#video-immobiliere |
+| Reportage photo + vidéo | https://studio-akari.fr/formules.html#photo-video |
+| Pour compléter votre reportage (IA, plans 2D, Matterport) | https://studio-akari.fr/formules.html#complements |
+| Plans 2D / visite virtuelle 3D Matterport | https://studio-akari.fr/formules.html#plans-2d / https://studio-akari.fr/formules.html#matterport |
 | Vidéos courtes et films d'entreprise | https://studio-akari.fr/formules.html#entreprises |
+| Film + formats courts (tournage commun) | https://studio-akari.fr/formules.html#tournage-commun |
 | Gestion des réseaux sociaux | https://studio-akari.fr/formules.html#reseaux-sociaux |
-| Sites vitrines | https://studio-akari.fr/formules.html#site-vitrine |
-| Shooting photo/vidéo | https://studio-akari.fr/formules.html#shooting |
+| Charte éditoriale | https://studio-akari.fr/formules.html#charte-editoriale |
+| Sites vitrines (création) | https://studio-akari.fr/formules.html#site-vitrine |
+| Maintenance de site | https://studio-akari.fr/formules.html#maintenance-site |
+| Shooting photo & vidéo pour entreprise | https://studio-akari.fr/formules.html#shooting |
 | Formulaire de rappel | https://studio-akari.fr/formules.html#contact |
 
-Pour ouvrir le formulaire avec une prestation déjà indiquée, ajoutez `?projet=…` avant `#contact` : `immobilier`, `video-immobiliere`, `reportage-photo`, `videos-courtes`, `film-entreprise`, `reseaux-sociaux`, `site-vitrine`, `shooting`. Exemple : https://studio-akari.fr/formules.html?projet=reseaux-sociaux#contact
+Pour ouvrir le formulaire avec une prestation déjà indiquée, ajoutez `?projet=…` avant `#contact`. Chaque bouton transmet à Maxance le nom précis de la prestation :
 
-Anciens liens conservés : `clients.html#immobilier` (haut du portfolio), `#realisations` (autres réalisations), `#entreprises` (redirigé vers `formules.html#entreprises`), `#videos`, `#annonces` ; `formules.html#offres`, `#offre-photo` (→ reportage photo immobilier), `#offre-shorts` (→ vidéos courtes), `#offre-film` (→ film d'entreprise), `#contact` ; `index.html#studio`, `#equipe`, `#prestations`, `#methode`. Les paramètres `?service=video|photo`, `?offre=photo|shorts|film`, `?secteur=immobilier` et `?formule=…` présélectionnent la prestation correspondante dans le formulaire.
+| `?projet=` | Intitulé reçu dans la demande |
+| --- | --- |
+| `reportage-photo` | Reportage photo immobilier |
+| `video-immobiliere` | Vidéo immobilière |
+| `photo-video` | Reportage photo + vidéo pour un même bien |
+| `projections-ia` | Projections d'aménagement par IA |
+| `plan-2d-reproduction` | Reproduction d'un plan 2D existant |
+| `plan-2d-mesures` | Création d'un plan 2D avec prise de mesures |
+| `matterport` | Visite virtuelle 3D Matterport |
+| `matterport-prolongation` | Prolongation de l'hébergement Matterport |
+| `options-immobilier` | Options pour compléter un reportage immobilier |
+| `immobilier` | Mandat immobilier (offre à préciser) — anciens liens uniquement |
+| `videos-courtes` | Vidéo courte d'entreprise |
+| `film-entreprise` | Film de présentation d'entreprise |
+| `tournage-commun` | Film et vidéos courtes lors d'un tournage commun |
+| `reseaux-sociaux` | Gestion des réseaux sociaux |
+| `charte-editoriale` | Charte éditoriale pour les réseaux sociaux |
+| `site-vitrine` | Création de site vitrine |
+| `maintenance-site` | Maintenance mensuelle de site vitrine |
+| `shooting` | Shooting photo & vidéo pour entreprise |
+| `autre` | Autre projet |
+
+Exemple : https://studio-akari.fr/formules.html?projet=matterport#contact
+
+Anciens liens conservés : `clients.html#immobilier` (haut du portfolio), `#realisations` (autres réalisations), `#entreprises` (redirigé vers `formules.html#entreprises`), `#videos`, `#annonces` ; `formules.html#offres`, `#offre-photo` (→ reportage photo immobilier), `#offre-shorts` (→ vidéos courtes), `#offre-film` (→ film d'entreprise), `#contact` ; `index.html#studio`, `#equipe`, `#prestations`, `#methode`. Les paramètres `?service=video|photo`, `?offre=photo|shorts|film`, `?secteur=immobilier` et `?formule=…` (`complete` → reportage photo + vidéo) présélectionnent la prestation correspondante dans le formulaire.
 
 ## Tarifs publics
 
-Seuls les prix d'entrée suivants sont publiés (« À partir de », hors taxes, avec leur unité) : vidéo immobilière 320 € HT pour une vidéo à l'unité ; reportage photo immobilier sur devis ; vidéo courte 160 € HT ; film de présentation 800 € HT ; gestion des réseaux sociaux 240 € HT par mois ; site vitrine 900 € HT ; shooting 250 € HT la demi-journée. La grille complète reste interne : ne pas publier de grille par quantité, de remises, de prix d'options ni de simulateur, y compris dans un élément masqué ou dans le JavaScript.
+Seuls les prix d'entrée suivants sont publiés, uniquement sur la page « Nos prestations » (« À partir de », hors taxes, avec leur unité) :
+
+| Prestation | Formulation publique |
+| --- | --- |
+| Reportage photo immobilier | À partir de 120 € HT pour 20 photos |
+| Vidéo immobilière | À partir de 320 € HT pour une vidéo à l'unité |
+| Reportage photo + vidéo | À partir de 396 € HT pour un même bien |
+| Vidéo courte d'entreprise | À partir de 160 € HT pour une vidéo courte |
+| Film de présentation d'entreprise | À partir de 840 € HT pour un film |
+| Gestion des réseaux sociaux | À partir de 310 € HT par mois pour 4 publications classiques |
+| Création de site vitrine | À partir de 1 000 € HT pour un site vitrine jusqu'à 5 pages |
+| Shooting photo & vidéo pour entreprise | À partir de 400 € HT la demi-journée, post-production comprise |
+
+Les options (projections IA, plans 2D, Matterport, charte éditoriale, maintenance, tournage commun) sont annoncées sans prix : « précisé au devis ». La grille complète reste interne : ne pas publier de grille par quantité, de remises, d'acomptes, de frais, de prix d'options, de simulateur ni de référence comptable, y compris dans un élément masqué ou dans le JavaScript. Aucune vue aérienne par drone n'a de tarif autonome : elle est annoncée « lorsque les conditions le permettent ».
 
 ## Organisation des fichiers
 

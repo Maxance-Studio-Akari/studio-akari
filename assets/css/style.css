@@ -1218,6 +1218,7 @@ a:hover { color: var(--gold); }
 .famille__caption { margin: 12px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 .famille__link { display: inline-block; margin-top: 24px; }
 .famille__cards { display: flex; flex-direction: column; gap: 20px; }
+@media (min-width: 960px) and (min-height: 820px) { .famille__head { position: sticky; top: calc(var(--header-h) + 40px); } }
 
 .presta {
   display: flex;
@@ -1259,6 +1260,61 @@ a:hover { color: var(--gold); }
 .formats-list li { display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
 .formats-list li:first-child { border-top: 0; }
 .formats-list li::before { content: "→"; color: var(--gold); }
+
+/* Offres : étiquette, offre combinée, actions, note sous la carte */
+.presta__tag { margin: 0 0 12px; font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.presta--duo { border-color: rgba(214, 184, 107, 0.55); background: linear-gradient(180deg, rgba(214, 184, 107, 0.09), rgba(255, 255, 255, 0.03)); }
+.presta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; }
+.presta__actions .presta__cta { margin-top: 0; }
+.presta__list-title { margin: 18px 0 0; font-size: 15px; font-weight: 600; }
+.presta__list-title + .presta__list { margin-top: 6px; }
+.presta__fine a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.presta__after { margin: -4px 0 4px; padding-left: 16px; border-left: 2px solid var(--gold); font-size: 15px; line-height: 1.55; }
+
+/* Possibilité complémentaire sous une offre (sans carte tarifaire) */
+.presta-plus {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(22px, 2.6vw, 32px);
+  border: 1px dashed rgba(214, 184, 107, 0.45);
+  background: rgba(214, 184, 107, 0.04);
+}
+.presta-plus__title { margin: 0; font-family: var(--font-display); font-size: 20px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.presta-plus__text { margin: 10px 0 0; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+.presta-plus__cta { margin-top: 18px; }
+
+/* Immobilier : « Pour compléter votre reportage » */
+.famille__after { padding-top: 0; }
+.complements { padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line-2); }
+.complements__head { display: grid; gap: 14px 48px; }
+@media (min-width: 960px) { .complements__head { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; } }
+.complements__intro { margin: 0; max-width: 560px; font-size: 16px; line-height: 1.6; color: var(--muted); }
+.options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  background: var(--line-2);
+  border: 1px solid var(--line-2);
+}
+@media (min-width: 700px) { .options { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .options { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.option { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(22px, 2.4vw, 30px); background: var(--ink); scroll-margin-top: calc(var(--header-h) + 16px); }
+.option__title { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+.option__text { margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); text-wrap: pretty; }
+.option .presta__fine { margin-top: 10px; }
+.option__link { margin-top: auto; padding-top: 18px; }
+.option--cta { justify-content: center; background: rgba(214, 184, 107, 0.06); }
+.option--cta .option__text { margin: 0; color: var(--white); }
+.option--cta .presta__cta { margin-top: 18px; }
+@media (max-width: 959.98px) { .famille__figure--desktop, .famille__caption--desktop { display: none; } }
+
+/* Fiche Châtellerault : renvoi vers la formule photo + vidéo */
+.projet__formule { margin: 14px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.projet__formule a { color: var(--white); text-decoration: underline; text-decoration-color: rgba(214, 184, 107, 0.6); text-underline-offset: 3px; }
 
 /* ---------- Contact ---------- */
 
