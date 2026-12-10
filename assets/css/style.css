@@ -795,6 +795,118 @@ a:hover { color: var(--gold); }
 @media (max-width: 599.98px) { .feature__photos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .feature .btn-row { margin-top: 28px; }
 
+/* ---------- Accueil : carrousel des visites filmées ---------- */
+.showcase__head {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 24px clamp(48px, 7vw, 112px);
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 56px);
+}
+.showcase__intro { max-width: 520px; }
+.showcase { --phone: min(64vw, 270px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
+@media (min-width: 960px) {
+  .showcase {
+    --phone: clamp(230px, 19vw, 290px);
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: "stage info" "dots info";
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(40px, 5vw, 80px);
+    align-items: start;
+  }
+  .showcase__stage { grid-area: stage; }
+  .showcase__dots { grid-area: dots; }
+  .showcase__info { grid-area: info; }
+}
+.showcase__stage { position: relative; }
+.showcase__track { margin: 0; padding: 0; list-style: none; }
+.showcase .reel__frame { border-radius: 24px; }
+
+/* Sans JavaScript : une simple rangée de vidéos à faire défiler */
+.showcase__track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.showcase__slide { position: relative; flex: 0 0 var(--phone); scroll-snap-align: center; }
+.showcase__pick, .showcase__arrow, .showcase__dots { display: none; }
+.showcase__panel + .showcase__panel { margin-top: 56px; }
+
+/* Avec JavaScript : la vidéo choisie au centre, les deux autres en éventail derrière */
+.js .showcase__stage { height: calc(var(--phone) * 16 / 9 + 48px); perspective: 1400px; touch-action: pan-y; }
+.js .showcase__track { position: relative; display: block; height: 100%; overflow: visible; }
+.js .showcase__slide {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  width: var(--phone);
+  margin-left: calc(var(--phone) / -2);
+  transition: transform .8s var(--ease), filter .8s var(--ease);
+  will-change: transform;
+}
+.js .showcase__slide[data-pos="0"] { z-index: 3; transform: none; }
+.js .showcase__slide[data-pos="-1"] { z-index: 2; transform: translateX(-66%) scale(0.8) rotateY(14deg); filter: brightness(0.42) saturate(0.7); }
+.js .showcase__slide[data-pos="1"] { z-index: 2; transform: translateX(66%) scale(0.8) rotateY(-14deg); filter: brightness(0.42) saturate(0.7); }
+.js .showcase__slide[data-pos="0"] .reel__frame { box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(214, 184, 107, 0.4); }
+.js .showcase__slide:not([data-pos="0"]):hover { filter: brightness(0.62) saturate(0.85); }
+.js .showcase__slide .reel__play { transition: opacity .4s var(--ease); }
+.js .showcase__slide:not([data-pos="0"]) .reel__play { opacity: 0; }
+.js .showcase__slide:not([data-pos="0"]) .showcase__pick {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 0;
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+.js .showcase__arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  margin-top: -26px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(18, 18, 18, 0.6);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--white);
+  font-size: 20px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.js .showcase__arrow:hover { border-color: var(--gold); color: var(--gold); }
+.showcase__arrow:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.showcase__arrow--prev { left: 0; }
+.showcase__arrow--next { right: 0; }
+@media (max-width: 599.98px) { .js .showcase__arrow { display: none; } }
+.js .showcase__dots { display: flex; justify-content: center; gap: 4px; }
+.showcase__dot { display: flex; align-items: center; justify-content: center; width: 36px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.showcase__dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.3); transition: width .4s var(--ease), background .3s; }
+.showcase__dot[aria-current="true"]::before { width: 28px; background: var(--gold); }
+.showcase__dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+
+/* Fiche du bien affiché */
+.js .showcase__panel:not(.is-active) { display: none; }
+.js .showcase__panel + .showcase__panel { margin-top: 0; }
+.js .showcase__panel.is-active { animation: showcaseIn .6s var(--ease) both; }
+@keyframes showcaseIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.showcase__title { margin-top: 18px; }
+.showcase__facts { margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+.showcase__text { margin: 16px 0 0; max-width: 560px; font-size: 17px; line-height: 1.65; text-wrap: pretty; }
+.showcase__photos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; max-width: 520px; margin-top: 22px; }
+.showcase__panel .attribution { margin-top: 20px; }
+.showcase__panel .btn-row { margin-top: 24px; }
+
+/* Extrait muet en boucle par-dessus la vignette (chargé seulement pour la vidéo au centre) */
+.reel__loop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; pointer-events: none; }
+.reel__loop.is-on { opacity: 1; }
+.reel.is-playing .reel__loop { display: none; }
+
 .prestations__head {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));

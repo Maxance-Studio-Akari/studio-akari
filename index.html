@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261210">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261210-2">
   <script>
     (function (d) {
       var c = d.documentElement.classList;
@@ -32,7 +32,7 @@
       setTimeout(function () { if (!window.__akari) c.remove('motion', 'js'); }, 4000);
     })(document);
   </script>
-  <script src="assets/js/main.js?v=20261210" defer></script>
+  <script src="assets/js/main.js?v=20261210-2" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -173,40 +173,120 @@
       </div>
     </section>
 
-    <!-- 03 Réalisation à la une : Châtellerault -->
-    <section id="realisation" class="section section--rule" aria-labelledby="realisation-titre">
+    <!-- 03 Nos visites filmées : carrousel des trois mandats (extraits muets en boucle, vidéo complète au toucher) -->
+    <section id="realisation" class="section section--rule section--clip" aria-labelledby="realisation-titre">
+      <span class="anchor-alias" id="visites" aria-hidden="true"></span>
       <div class="container pad">
-        <div class="eyebrow eyebrow--spaced" data-reveal="fade"><span class="eyebrow-line" data-reveal="line" data-delay="150"></span>Réalisation à la une</div>
-        <div class="feature">
-          <div class="feature__video" data-reveal="up">
-            <div class="reel">
+        <div class="showcase__head">
+          <div>
+            <div class="eyebrow" data-reveal="fade"><span class="eyebrow-line" data-reveal="line" data-delay="150"></span>Nos visites filmées</div>
+            <h2 class="title mt-28" id="realisation-titre" data-reveal="blur">Trois mandats, trois visites filmées.</h2>
+          </div>
+          <p class="lead showcase__intro" data-reveal="up">Réalisées pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity. Faites glisser les vidéos ou choisissez un bien, puis appuyez sur lecture.</p>
+        </div>
+        <div class="showcase" data-showcase role="region" aria-roledescription="carrousel" aria-label="Visites filmées" data-reveal="up">
+          <div class="showcase__stage">
+            <div class="showcase__track">
+            <div class="showcase__slide is-active" data-slide="0" data-pos="0" role="group" aria-roledescription="diapositive" aria-label="1 sur 3 : Châtellerault">
+              <div class="reel">
               <div class="reel__frame">
                 <video class="reel__video" controls playsinline preload="none" width="720" height="1280" aria-label="Vidéo : visite filmée de la maison de Châtellerault">
                   <source src="assets/videos/chatellerault.mp4" type="video/mp4">
                 </video>
-                <img class="reel__poster" src="assets/videos/chatellerault-vue-aerienne-apercu-540.jpg" srcset="assets/videos/chatellerault-vue-aerienne-apercu-360.jpg 360w, assets/videos/chatellerault-vue-aerienne-apercu-540.jpg 540w, assets/videos/chatellerault-vue-aerienne-apercu-720.jpg 720w" sizes="(min-width: 960px) 300px, 70vw" width="720" height="1280" alt="" loading="lazy" decoding="async">
+                <img class="reel__poster" src="assets/videos/chatellerault-vue-aerienne-apercu-540.jpg" srcset="assets/videos/chatellerault-vue-aerienne-apercu-360.jpg 360w, assets/videos/chatellerault-vue-aerienne-apercu-540.jpg 540w, assets/videos/chatellerault-vue-aerienne-apercu-720.jpg 720w" sizes="(min-width: 960px) 290px, 64vw" width="720" height="1280" alt="" loading="lazy" decoding="async">
+                <video class="reel__loop" muted loop playsinline preload="none" width="360" height="640" aria-hidden="true" tabindex="-1" data-src="assets/videos/chatellerault-extrait.mp4"></video>
                 <button class="reel__play" type="button" aria-label="Lire la vidéo : visite filmée de la maison de Châtellerault">
                   <span class="reel__icon" aria-hidden="true"></span>
                   <span class="reel__duration">0:57</span>
                 </button>
               </div>
             </div>
+              <button class="showcase__pick" type="button" tabindex="-1" aria-label="Afficher la visite de Châtellerault"></button>
+            </div>
+            <div class="showcase__slide" data-slide="1" data-pos="1" role="group" aria-roledescription="diapositive" aria-label="2 sur 3 : Château-Larcher">
+              <div class="reel">
+              <div class="reel__frame">
+                <video class="reel__video" controls playsinline preload="none" width="720" height="1280" aria-label="Vidéo : visite filmée d’une maison de 217 m² à Château-Larcher">
+                  <source src="assets/videos/chateau-larcher.mp4" type="video/mp4">
+                </video>
+                <img class="reel__poster" src="assets/videos/chateau-larcher-apercu-540.jpg" srcset="assets/videos/chateau-larcher-apercu-360.jpg 360w, assets/videos/chateau-larcher-apercu-540.jpg 540w, assets/videos/chateau-larcher-apercu-720.jpg 720w" sizes="(min-width: 960px) 290px, 64vw" width="720" height="1280" alt="" loading="lazy" decoding="async">
+                <video class="reel__loop" muted loop playsinline preload="none" width="360" height="640" aria-hidden="true" tabindex="-1" data-src="assets/videos/chateau-larcher-extrait.mp4"></video>
+                <button class="reel__play" type="button" aria-label="Lire la vidéo : visite filmée d’une maison de 217 m² à Château-Larcher">
+                  <span class="reel__icon" aria-hidden="true"></span>
+                  <span class="reel__duration">1:20</span>
+                </button>
+              </div>
+            </div>
+              <button class="showcase__pick" type="button" tabindex="-1" aria-label="Afficher la visite de Château-Larcher"></button>
+            </div>
+            <div class="showcase__slide" data-slide="2" data-pos="-1" role="group" aria-roledescription="diapositive" aria-label="3 sur 3 : Poitiers">
+              <div class="reel">
+              <div class="reel__frame">
+                <video class="reel__video" controls playsinline preload="none" width="720" height="1280" aria-label="Vidéo : visite filmée d’une longère de 181 m² à Poitiers">
+                  <source src="assets/videos/poitiers.mp4" type="video/mp4">
+                </video>
+                <img class="reel__poster" src="assets/videos/poitiers-apercu-540.jpg" srcset="assets/videos/poitiers-apercu-360.jpg 360w, assets/videos/poitiers-apercu-540.jpg 540w, assets/videos/poitiers-apercu-720.jpg 720w" sizes="(min-width: 960px) 290px, 64vw" width="720" height="1280" alt="" loading="lazy" decoding="async">
+                <video class="reel__loop" muted loop playsinline preload="none" width="360" height="640" aria-hidden="true" tabindex="-1" data-src="assets/videos/poitiers-extrait.mp4"></video>
+                <button class="reel__play" type="button" aria-label="Lire la vidéo : visite filmée d’une longère de 181 m² à Poitiers">
+                  <span class="reel__icon" aria-hidden="true"></span>
+                  <span class="reel__duration">1:40</span>
+                </button>
+              </div>
+            </div>
+              <button class="showcase__pick" type="button" tabindex="-1" aria-label="Afficher la visite de Poitiers"></button>
+            </div>
+            </div>
+            <button class="showcase__arrow showcase__arrow--prev" type="button" data-step="-1" aria-label="Visite précédente"><span aria-hidden="true">←</span></button>
+            <button class="showcase__arrow showcase__arrow--next" type="button" data-step="1" aria-label="Visite suivante"><span aria-hidden="true">→</span></button>
           </div>
-          <div class="feature__body">
-            <ul class="deliverables" data-reveal="fade"><li>Visite filmée</li><li>Reportage photo</li><li>Prises de vue aériennes</li></ul>
-            <h2 class="title feature__title" id="realisation-titre" data-reveal="blur">Châtellerault — un mandat présenté en photos et en vidéo</h2>
-            <p class="lead feature__lead" data-reveal="up">Pour cette maison rénovée de 251&nbsp;m², Studio Akari a réalisé une visite en vidéo pour les réseaux de Morgan Louis-Eugène et un reportage photo destiné à l'annonce immobilière.</p>
-            <div class="feature__photos" data-gallery data-title="Châtellerault — reportage photo" data-reveal="up">
-              <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-1-1500.jpg" aria-label="Agrandir la photo 1 sur 5 : Châtellerault : séjour et salle à manger sous poutre métallique"><img src="assets/img/annonces/chatellerault-1-400.jpg" srcset="assets/img/annonces/chatellerault-1-400.jpg 400w, assets/img/annonces/chatellerault-1-800.jpg 800w, assets/img/annonces/chatellerault-1-1500.jpg 1500w" sizes="(min-width: 960px) 200px, 45vw" width="2000" height="1500" alt="Châtellerault : séjour et salle à manger sous poutre métallique" loading="lazy" decoding="async"></button>
-              <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-2-1500.jpg" aria-label="Agrandir la photo 2 sur 5 : Châtellerault : cuisine ouverte avec îlot en marbre"><img src="assets/img/annonces/chatellerault-2-400.jpg" srcset="assets/img/annonces/chatellerault-2-400.jpg 400w, assets/img/annonces/chatellerault-2-800.jpg 800w, assets/img/annonces/chatellerault-2-1500.jpg 1500w" sizes="(min-width: 960px) 200px, 45vw" width="2000" height="1500" alt="Châtellerault : cuisine ouverte avec îlot en marbre" loading="lazy" decoding="async"></button>
-              <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-3-1500.jpg" aria-label="Agrandir la photo 3 sur 5 : Châtellerault : chambre aux murs vert sapin"><img src="assets/img/annonces/chatellerault-3-400.jpg" srcset="assets/img/annonces/chatellerault-3-400.jpg 400w, assets/img/annonces/chatellerault-3-800.jpg 800w, assets/img/annonces/chatellerault-3-1500.jpg 1500w" sizes="(min-width: 960px) 200px, 45vw" width="2000" height="1500" alt="Châtellerault : chambre aux murs vert sapin" loading="lazy" decoding="async"></button>
-              <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-5-1500.jpg" aria-label="Agrandir la photo 5 sur 5 : Châtellerault : vue aérienne de la maison et de son jardin"><img src="assets/img/annonces/chatellerault-5-400.jpg" srcset="assets/img/annonces/chatellerault-5-400.jpg 400w, assets/img/annonces/chatellerault-5-800.jpg 800w, assets/img/annonces/chatellerault-5-1500.jpg 1500w" sizes="(min-width: 960px) 200px, 45vw" width="2000" height="1500" alt="Châtellerault : vue aérienne de la maison et de son jardin" loading="lazy" decoding="async"></button>
-            </div>
-            <p class="attribution">Réalisé par Studio Akari pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity.</p>
-            <div class="btn-row">
-              <a class="btn btn--gold" href="clients.html#chatellerault">Voir la fiche complète</a>
-              <a class="btn btn--ghost" href="formules.html?projet=photo-video#contact">Parler de mon prochain mandat</a>
-            </div>
+          <div class="showcase__dots" role="group" aria-label="Choisir une visite">
+            <button class="showcase__dot" type="button" data-goto="0" aria-label="Visite 1 sur 3 : Châtellerault" aria-current="true"></button>
+            <button class="showcase__dot" type="button" data-goto="1" aria-label="Visite 2 sur 3 : Château-Larcher"></button>
+            <button class="showcase__dot" type="button" data-goto="2" aria-label="Visite 3 sur 3 : Poitiers"></button>
+          </div>
+          <div class="showcase__info">
+            <p class="sr-only" aria-live="polite" data-showcase-status></p>
+            <article class="showcase__panel is-active" data-panel="0" aria-labelledby="visite-chatellerault-titre">
+              <ul class="deliverables"><li>Visite filmée</li><li>Reportage photo</li><li>Prises de vue aériennes</li></ul>
+              <h3 class="title title--sm showcase__title" id="visite-chatellerault-titre">Châtellerault — un mandat présenté en photos et en vidéo</h3>
+              <p class="showcase__facts">Maison de 1895 rénovée · 7 pièces · terrain de 2&nbsp;539&nbsp;m²</p>
+              <p class="showcase__text">Pour cette maison rénovée de 251&nbsp;m², Studio Akari a réalisé une visite en vidéo pour les réseaux de Morgan Louis-Eugène et un reportage photo destiné à l'annonce immobilière.</p>
+              <div class="showcase__photos" data-gallery data-title="Châtellerault — reportage photo">
+                <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-1-1500.jpg" aria-label="Agrandir la photo 1 sur 5 : Châtellerault : séjour et salle à manger sous poutre métallique"><img src="assets/img/annonces/chatellerault-1-400.jpg" srcset="assets/img/annonces/chatellerault-1-400.jpg 400w, assets/img/annonces/chatellerault-1-800.jpg 800w, assets/img/annonces/chatellerault-1-1500.jpg 1500w" sizes="(min-width: 960px) 120px, 22vw" width="2000" height="1500" alt="Châtellerault : séjour et salle à manger sous poutre métallique" loading="lazy" decoding="async"></button>
+                <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-2-1500.jpg" aria-label="Agrandir la photo 2 sur 5 : Châtellerault : cuisine ouverte avec îlot en marbre"><img src="assets/img/annonces/chatellerault-2-400.jpg" srcset="assets/img/annonces/chatellerault-2-400.jpg 400w, assets/img/annonces/chatellerault-2-800.jpg 800w, assets/img/annonces/chatellerault-2-1500.jpg 1500w" sizes="(min-width: 960px) 120px, 22vw" width="2000" height="1500" alt="Châtellerault : cuisine ouverte avec îlot en marbre" loading="lazy" decoding="async"></button>
+                <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-3-1500.jpg" aria-label="Agrandir la photo 3 sur 5 : Châtellerault : chambre aux murs vert sapin"><img src="assets/img/annonces/chatellerault-3-400.jpg" srcset="assets/img/annonces/chatellerault-3-400.jpg 400w, assets/img/annonces/chatellerault-3-800.jpg 800w, assets/img/annonces/chatellerault-3-1500.jpg 1500w" sizes="(min-width: 960px) 120px, 22vw" width="2000" height="1500" alt="Châtellerault : chambre aux murs vert sapin" loading="lazy" decoding="async"></button>
+                <button class="annonce__shot" type="button" data-full="assets/img/annonces/chatellerault-5-1500.jpg" aria-label="Agrandir la photo 5 sur 5 : Châtellerault : vue aérienne de la maison et de son jardin"><img src="assets/img/annonces/chatellerault-5-400.jpg" srcset="assets/img/annonces/chatellerault-5-400.jpg 400w, assets/img/annonces/chatellerault-5-800.jpg 800w, assets/img/annonces/chatellerault-5-1500.jpg 1500w" sizes="(min-width: 960px) 120px, 22vw" width="2000" height="1500" alt="Châtellerault : vue aérienne de la maison et de son jardin" loading="lazy" decoding="async"></button>
+              </div>
+              <p class="attribution">Réalisé par Studio Akari pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity.</p>
+              <div class="btn-row">
+                <a class="btn btn--gold" href="clients.html#chatellerault">Voir la fiche complète</a>
+                <a class="btn btn--ghost" href="formules.html?projet=photo-video#contact">Parler de mon prochain mandat</a>
+              </div>
+            </article>
+            <article class="showcase__panel" data-panel="1" aria-labelledby="visite-chateau-larcher-titre">
+              <ul class="deliverables"><li>Visite filmée</li><li>Prises de vue aériennes</li></ul>
+              <h3 class="title title--sm showcase__title" id="visite-chateau-larcher-titre">Château-Larcher — maison de 217&nbsp;m²</h3>
+              <p class="showcase__facts">8 pièces · terrain de 2&nbsp;040&nbsp;m²</p>
+              <p class="showcase__text">Une visite filmée de la maison et de son terrain, complétée par des prises de vue aériennes, pour présenter le bien sur les réseaux sociaux.</p>
+              
+              <p class="attribution">Réalisé par Studio Akari pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity.</p>
+              <div class="btn-row">
+                <a class="btn btn--gold" href="clients.html#reel-chateau-larcher">Voir dans nos réalisations</a>
+                <a class="btn btn--ghost" href="formules.html?projet=video-immobiliere#contact">Parler de mon prochain mandat</a>
+              </div>
+            </article>
+            <article class="showcase__panel" data-panel="2" aria-labelledby="visite-poitiers-titre">
+              <ul class="deliverables"><li>Visite filmée</li><li>Prises de vue aériennes</li></ul>
+              <h3 class="title title--sm showcase__title" id="visite-poitiers-titre">Poitiers — longère en pierre de 181&nbsp;m²</h3>
+              <p class="showcase__facts">6 pièces · deux terrasses avec vue</p>
+              <p class="showcase__text">Une visite filmée qui suit la circulation entre les pièces, les volumes sous charpente et les extérieurs, avec des prises de vue aériennes.</p>
+              
+              <p class="attribution">Réalisé par Studio Akari pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity.</p>
+              <div class="btn-row">
+                <a class="btn btn--gold" href="clients.html#reel-poitiers">Voir dans nos réalisations</a>
+                <a class="btn btn--ghost" href="formules.html?projet=video-immobiliere#contact">Parler de mon prochain mandat</a>
+              </div>
+            </article>
           </div>
         </div>
       </div>

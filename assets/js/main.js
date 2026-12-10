@@ -321,6 +321,108 @@
     });
   }
 
+  /* ---------- Accueil : carrousel des visites filmées ---------- */
+  // La vidéo choisie passe au centre ; un extrait muet tourne en boucle sur la vignette
+  // (pas d'extrait si l'appareil demande moins d'animations ou d'économiser les données).
+  // La vidéo complète, avec le son, ne se charge qu'au toucher du bouton de lecture.
+
+  function initShowcase() {
+    var root = document.querySelector('[data-showcase]');
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.showcase__slide'));
+    var panels = root.querySelectorAll('.showcase__panel');
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.showcase__dot'));
+    var status = root.querySelector('[data-showcase-status]');
+    var stage = root.querySelector('.showcase__stage');
+    var n = slides.length, current = 0, inView = !('IntersectionObserver' in window);
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var loops = !reduced && !saveData;
+
+    function loopOf(slide) { return slide.querySelector('.reel__loop'); }
+    function stopLoop(slide) {
+      var l = loopOf(slide);
+      if (!l) return;
+      l.pause();
+      l.classList.remove('is-on');
+    }
+    function startLoop(slide) {
+      var l = loopOf(slide);
+      if (!l || !loops || !inView || slide.querySelector('.reel.is-playing')) return;
+      if (!l.getAttribute('src')) l.src = l.getAttribute('data-src');
+      var p = l.play();
+      if (p && p.catch) p.catch(function () {});
+    }
+    function stopVideo(slide) {
+      var video = slide.querySelector('.reel__video');
+      if (!video.paused) video.pause();
+      slide.querySelector('.reel').classList.remove('is-playing');
+      video.controls = false;
+    }
+
+    function go(i, announce) {
+      i = (i + n) % n;
+      if (i !== current) { stopVideo(slides[current]); stopLoop(slides[current]); }
+      current = i;
+      slides.forEach(function (slide, k) {
+        var pos = (k - current + n) % n;
+        if (pos > n / 2) pos -= n;                 // à gauche ou à droite de la vidéo choisie
+        slide.setAttribute('data-pos', pos);
+        slide.classList.toggle('is-active', pos === 0);
+        var reel = slide.querySelector('.reel');
+        if (pos === 0) reel.removeAttribute('inert'); else reel.setAttribute('inert', '');
+      });
+      panels.forEach(function (p, k) { p.classList.toggle('is-active', k === current); });
+      dots.forEach(function (d, k) {
+        if (k === current) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+      });
+      if (announce && status) status.textContent = slides[current].getAttribute('aria-label');
+      startLoop(slides[current]);
+    }
+
+    slides.forEach(function (slide, i) {
+      var l = loopOf(slide);
+      if (l) l.addEventListener('playing', function () { if (i === current) l.classList.add('is-on'); });
+      var video = slide.querySelector('.reel__video');
+      video.addEventListener('play', function () { stopLoop(slide); });
+      video.addEventListener('ended', function () { if (i === current) startLoop(slide); });
+      slide.querySelector('.showcase__pick').addEventListener('click', function () { go(i, true); });
+    });
+    root.querySelectorAll('[data-step]').forEach(function (b) {
+      b.addEventListener('click', function () { go(current + Number(b.getAttribute('data-step')), true); });
+    });
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () { go(Number(d.getAttribute('data-goto')), true); });
+    });
+    // Flèches du clavier (sauf dans le lecteur vidéo, qui s'en sert pour avancer)
+    root.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.target.tagName === 'VIDEO' || e.target.closest('.showcase__info')) return;
+      e.preventDefault();
+      go(current + (e.key === 'ArrowRight' ? 1 : -1), true);
+      if (e.target.classList.contains('showcase__dot')) dots[current].focus();
+    });
+    // Balayage au doigt (sauf sur une vidéo en cours de lecture)
+    var sx = null, sy = 0;
+    stage.addEventListener('touchstart', function (e) {
+      sx = e.target.closest('.reel.is-playing') ? null : e.touches[0].clientX;
+      sy = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+      sx = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) go(current + (dx < 0 ? 1 : -1), true);
+    }, { passive: true });
+    // Les extraits ne tournent que lorsque le carrousel est à l'écran
+    if (!inView) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        if (inView) startLoop(slides[current]); else stopLoop(slides[current]);
+      }, { threshold: 0.25 }).observe(stage);
+    }
+    go(0);
+  }
+
   /* ---------- Visionneuse des photos de reportage ---------- */
 
   function initLightbox() {
@@ -384,6 +486,7 @@
     initMedia();
     if (!reduced) initSpotlight();
     initReels();
+    initShowcase();
     initLightbox();
   }
 
