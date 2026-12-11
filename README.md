@@ -98,7 +98,7 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire) : prêt pour la mise en ligne. Carrousel des 3 visites filmées sur l'accueil : aperçu en attente de validation. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
+Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil) : prêt pour la mise en ligne. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
 
 ## Réseaux sociaux
 
