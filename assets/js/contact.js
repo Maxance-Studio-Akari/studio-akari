@@ -11,8 +11,8 @@
   if (!form) return;
   form.noValidate = true;
 
-  var PHONE = '06 86 75 14 38';
-  var PHONE_HREF = 'tel:+33686751438';
+  var PHONE = '06 73 02 12 74';
+  var PHONE_HREF = 'tel:+33673021274';
   var EMAIL = 'contact@studio-akari.fr';
 
   // Anciens liens encore en circulation (?service=, ?offre=, ?secteur=, ?formule=) → prestation actuelle

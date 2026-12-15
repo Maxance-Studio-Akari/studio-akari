@@ -10,13 +10,13 @@ Le site est **statique** : de simples fichiers HTML, CSS et JavaScript, sans out
 
 | Fichier | Menu | Contenu |
 | --- | --- | --- |
-| `index.html` | Accueil | Premier écran (vidéo du mandat de Châtellerault), deux entrées (immobilier / entreprise), carrousel des 3 visites filmées (Châtellerault, Château-Larcher, Poitiers), 5 prestations, déroulement d'un projet, le studio et l'équipe, dernier appel « Être rappelé par Maxance » |
+| `index.html` | Accueil | Premier écran (vidéo du mandat de Châtellerault, photo floutée de l'enseigne du studio en fond), deux entrées (immobilier / entreprise), carrousel des 3 visites filmées (Châtellerault, Château-Larcher, Poitiers), 5 prestations, déroulement d'un projet, le studio (titre « Révéler / ce qui vous rend / unique. », un style par ligne) et l'équipe, contact final en deux colonnes (titre à gauche, carte de Maxance et boutons à droite) |
 | `clients.html` | Réalisations | Portfolio immobilier : fiche Châtellerault (vidéo + photos), autres visites filmées et reportages photo, deux actions finales |
-| `formules.html` | Nos prestations | 5 familles de prestations avec prix de départ et boutons contextualisés (immobilier : 3 offres + « Pour compléter votre reportage »), formulaire « Parlons de votre projet » (`#contact`) |
+| `formules.html` | Nos prestations | Menu cliquable des 5 familles (colonne collante à gauche sur ordinateur, barre de pastilles sous l'en-tête sur téléphone, rubrique lue mise en surbrillance), une fiche par offre avec son prix de départ et son bouton (immobilier : 3 offres + « Pour compléter votre reportage »), formulaire « Parlons de votre projet » (`#contact`) |
 | `mentions-legales.html` | — | Mentions légales et politique de confidentialité |
 | `404.html` | — | Page affichée pour une adresse inexistante |
 
-Le bouton doré « Parler de mon projet » (en-tête et menu mobile) mène au formulaire ; le numéro de téléphone reste cliquable dans l'en-tête, le menu mobile, le formulaire et le pied de page.
+Le bouton doré « Parler de mon projet » (en-tête et menu mobile) mène au formulaire ; le numéro de téléphone (**06 73 02 12 74** depuis le 15 décembre 2026) reste cliquable dans l'en-tête, le menu mobile, le formulaire et le pied de page.
 
 ## Liens directs pour la prospection et les publicités
 
@@ -98,7 +98,7 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil) : prêt pour la mise en ligne. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
+Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : **en attente de validation de l'aperçu**, ne pas mettre en ligne avant. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
 
 ## Réseaux sociaux
 
@@ -168,8 +168,9 @@ Seuls des contenus dont la provenance est confirmée sont publiés : les reporta
 | Accueil — extraits animés du carrousel (4 s, sans son, 360 × 640, 170 à 350 Ko) | `assets/videos/chatellerault-extrait.mp4`, `chateau-larcher-extrait.mp4`, `poitiers-extrait.mp4` |
 | Accueil, Réalisations, Nos prestations — reportage photo de Châtellerault | `assets/img/annonces/chatellerault-1…5-*.jpg` |
 | Réalisations — reportages photo de Jaunay-Marigny (160 m²) et de Poitiers (maison de maître, 209 m²) | `assets/img/annonces/jaunay-marigny-*.jpg`, `assets/img/annonces/poitiers-*.jpg` |
+| Accueil — fond du premier écran (enseigne du studio, déjà floutée et adoucie dans le fichier) | `assets/img/photos/studio-enseigne-800.jpg`, `studio-enseigne-1600.jpg` |
 | Accueil — le studio (salle de rendez-vous) | `assets/img/photos/studio-salle-*.jpg` |
-| Accueil — l'équipe ; formulaire — portrait de Maxance | `assets/img/photos/equipe-*.jpg` |
+| Accueil — l'équipe ; contact final et formulaire — portrait de Maxance | `assets/img/photos/equipe-*.jpg` |
 | Nos prestations — shooting (plateau du studio) | `assets/img/photos/studio-plateau-*.jpg` |
 | Nos prestations — fond du formulaire | `assets/img/photos/contact-fond-*.jpg` |
 

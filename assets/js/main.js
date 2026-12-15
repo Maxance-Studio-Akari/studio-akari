@@ -423,6 +423,59 @@
     go(0);
   }
 
+  /* ---------- Nos prestations : le menu suit la lecture ---------- */
+
+  function initCatalogue() {
+    var nav = document.querySelector('[data-catalogue-nav]');
+    var cat = document.querySelector('.catalogue');
+    if (!nav || !cat) return;
+    var famLinks = Array.prototype.slice.call(nav.querySelectorAll('.catalogue__link[data-spy]'));
+    var subLinks = Array.prototype.slice.call(nav.querySelectorAll('.catalogue__sub [data-spy]'));
+    var items = Array.prototype.slice.call(nav.querySelectorAll('.catalogue__item'));
+    var current, currentSub, ticking = false;
+
+    function target(a) { return document.getElementById(a.getAttribute('data-spy')); }
+    function passed(a, line) { var t = target(a); return !!t && t.getBoundingClientRect().top <= line; }
+    function mark(list, active) {
+      list.forEach(function (a) {
+        if (a === active) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    }
+    // Sur téléphone, la pastille active reste visible dans la barre de choix
+    function keepVisible(a) {
+      if (nav.scrollWidth <= nav.clientWidth + 1) return;
+      var r = a.getBoundingClientRect(), n = nav.getBoundingClientRect();
+      if (r.left < n.left + 12 || r.right > n.right - 12) {
+        nav.scrollTo({ left: nav.scrollLeft + r.left - n.left - 16, behavior: reduced ? 'auto' : 'smooth' });
+      }
+    }
+    function update() {
+      ticking = false;
+      var header = parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 76;
+      var bar = nav.offsetHeight < 100 ? nav.offsetHeight : 0;   // barre de choix (téléphone)
+      var line = header + bar + Math.min(innerHeight * 0.3, 220);
+      var fam = null, sub = null;
+      if (cat.getBoundingClientRect().bottom > line) {
+        famLinks.forEach(function (a) { if (passed(a, line)) fam = a; });
+      }
+      if (fam) {
+        fam.parentNode.querySelectorAll('.catalogue__sub [data-spy]').forEach(function (a) { if (passed(a, line)) sub = a; });
+      }
+      if (fam !== current) {
+        current = fam;
+        mark(famLinks, fam);
+        items.forEach(function (li) { li.classList.toggle('is-open', !!fam && li.contains(fam)); });
+        if (fam) keepVisible(fam);
+        else if (nav.scrollLeft > 0 && cat.getBoundingClientRect().top > line) nav.scrollTo({ left: 0, behavior: reduced ? 'auto' : 'smooth' });
+      }
+      if (sub !== currentSub) { currentSub = sub; mark(subLinks, sub); }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  }
+
   /* ---------- Visionneuse des photos de reportage ---------- */
 
   function initLightbox() {
@@ -487,6 +540,7 @@
     if (!reduced) initSpotlight();
     initReels();
     initShowcase();
+    initCatalogue();
     initLightbox();
   }
 
