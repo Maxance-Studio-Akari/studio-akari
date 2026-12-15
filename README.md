@@ -98,7 +98,7 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : **en attente de validation de l'aperçu**, ne pas mettre en ligne avant. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
+Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : aperçu validé le 15 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-15-decembre.zip` remis (site complet sans les 3 grandes vidéos). Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
 
 ## Réseaux sociaux
 
