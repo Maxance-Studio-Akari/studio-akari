@@ -583,49 +583,94 @@ a:hover { color: var(--gold); }
 
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
 
-/* Photo de l'enseigne du studio, floutée et très atténuée, derrière le premier écran */
-.hero-photo { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.hero-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  opacity: 0.22;
-  transform: scale(1.06);
-  animation: heroPhoto 32s ease-in-out infinite alternate;
-}
-.hero-photo::after {
+/* Vidéo d'ambiance du studio derrière le premier écran (image fixe, puis film sans son) */
+.hero--home { display: flex; flex-direction: column; justify-content: center; min-height: min(calc(100vh - var(--header-h)), 980px); }
+@supports (height: 100svh) { .hero--home { min-height: min(calc(100svh - var(--header-h)), 980px); } }
+.hero-video { position: absolute; inset: 0; overflow: hidden; pointer-events: none; background: var(--ink); }
+.hero-video picture { display: contents; }
+.hero-video__poster,
+.hero-video__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.hero-video__film { opacity: 0; transition: opacity 1.2s var(--ease); }
+.hero-video.is-playing .hero-video__film { opacity: 1; }
+/* Voile : sombre sous le texte (à gauche), plus léger à droite pour laisser voir le film */
+.hero-video::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 70% at 55% 35%, rgba(26, 26, 26, 0) 0%, rgba(26, 26, 26, 0.55) 100%),
-    linear-gradient(180deg, rgba(26, 26, 26, 0.35) 0%, rgba(26, 26, 26, 0) 30%, rgba(26, 26, 26, 0) 65%, var(--ink) 100%);
+    linear-gradient(90deg, rgba(20, 20, 20, 0.86) 0%, rgba(20, 20, 20, 0.78) 34%, rgba(20, 20, 20, 0.5) 62%, rgba(20, 20, 20, 0.3) 100%),
+    linear-gradient(180deg, rgba(20, 20, 20, 0.5) 0%, rgba(20, 20, 20, 0) 24%, rgba(20, 20, 20, 0) 72%, var(--ink) 100%);
 }
-@keyframes heroPhoto { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.12) translate3d(-1.5%, -1%, 0); } }
-@media (max-width: 959.98px) { .hero-photo img { object-position: 50% 20%; opacity: 0.26; } }
+/* Téléphone et tablette en hauteur : le texte occupe toute la largeur */
+@media (max-width: 1023.98px) and (orientation: portrait), (max-width: 699.98px) {
+  .hero-video::after {
+    background:
+      linear-gradient(180deg, rgba(20, 20, 20, 0.38) 0%, rgba(20, 20, 20, 0.42) 50%, rgba(20, 20, 20, 0.5) 84%, var(--ink) 100%);
+  }
+}
+.hero--home .spotlight { opacity: 0.6; }
 
 .hero-home {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 48px;
+  width: 100%;
   padding-top: clamp(48px, 9vh, 104px);
-  padding-bottom: clamp(56px, 9vh, 104px);
+  padding-bottom: clamp(72px, 11vh, 120px);
+}
+/* Halo sombre et flou derrière le bloc de texte : lisibilité garantie, le reste du film reste lumineux */
+.hero-home__text { position: relative; isolation: isolate; max-width: 760px; }
+.hero-home__text::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -48px -64px -56px -64px;
+  border-radius: 48px;
+  background: rgba(20, 20, 20, 0.5);
+  filter: blur(56px);
+  pointer-events: none;
+}
+@media (max-width: 1023.98px) and (orientation: portrait), (max-width: 699.98px) {
+  .hero-home__text::before { inset: -88px -48px -40px; background: rgba(20, 20, 20, 0.62); filter: blur(44px); }
 }
 .display--home { font-size: clamp(min(40px, 11.6vw), min(6.4vw, 11vh), 92px); line-height: 0.98; letter-spacing: -0.04em; margin-top: 28px; }
-.hero-home__lead { margin-top: 28px; max-width: 560px; }
+.hero-home__lead { margin-top: 28px; max-width: 560px; color: rgba(255, 255, 255, 0.86); }
 .hero-home .btn-row { margin-top: 32px; }
+/* Lisibilité sur le film : légère ombre portée et contour un peu plus épais */
+.hero--home .eyebrow,
+.hero-home__lead { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+.hero--home .display--home > .line > span:not(.shimmer) { text-shadow: 0 2px 28px rgba(0, 0, 0, 0.4); }
+.hero--home .display--home .shimmer { filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.55)); }
+@media (min-width: 700px) { .hero--home .outline { -webkit-text-stroke-width: 2px; } }
+.hero--home .btn--ghost { background: rgba(20, 20, 20, 0.35); }
 
-/* Vidéo du mandat de Châtellerault : format téléphone, à côté du texte sur ordinateur */
-.hero-home__media { margin: 0; justify-self: center; width: min(72vw, 280px); }
-.hero-home__caption { margin-top: 14px; font-size: 13px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
-.hero-home__caption strong { color: var(--white); font-weight: 600; }
-@media (min-width: 960px) {
-  .hero-home { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(48px, 6vw, 96px); }
-  /* Toujours entière dans le premier écran, même sur un portable peu haut */
-  .hero-home__media { width: clamp(220px, calc((100vh - var(--header-h) - 190px) * 0.5625), 320px); }
+/* Bouton pause / lecture de la vidéo d'ambiance */
+.hero-video__toggle {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - 1280px) / 2 + var(--gutter)));
+  bottom: clamp(20px, 3vh, 32px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.45);
+  color: var(--white);
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: border-color .2s, color .2s;
 }
+.hero-video__toggle[hidden] { display: none; }
+.hero-video__toggle:hover { border-color: var(--gold); color: var(--gold); }
+.hero-video__icon { position: relative; width: 12px; height: 14px; }
+.hero-video__icon::before,
+.hero-video__icon::after { content: ""; position: absolute; top: 0; bottom: 0; width: 4px; background: currentColor; border-radius: 1px; }
+.hero-video__icon::before { left: 0; }
+.hero-video__icon::after { right: 0; }
+.hero-video__toggle[aria-pressed="true"] .hero-video__icon::before { left: 2px; width: 0; height: 0; background: none; border-style: solid; border-width: 7px 0 7px 12px; border-color: transparent transparent transparent currentColor; border-radius: 0; }
+.hero-video__toggle[aria-pressed="true"] .hero-video__icon::after { display: none; }
 
 /* ---------- Bandeau défilant ---------- */
 

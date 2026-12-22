@@ -10,7 +10,7 @@ Le site est **statique** : de simples fichiers HTML, CSS et JavaScript, sans out
 
 | Fichier | Menu | Contenu |
 | --- | --- | --- |
-| `index.html` | Accueil | Premier écran (vidéo du mandat de Châtellerault, photo floutée de l'enseigne du studio en fond), deux entrées (immobilier / entreprise), carrousel des 3 visites filmées (Châtellerault, Château-Larcher, Poitiers), 5 prestations, déroulement d'un projet, le studio (titre « Révéler / ce qui vous rend / unique. », un style par ligne) et l'équipe, contact final en deux colonnes (titre à gauche, carte de Maxance et boutons à droite) |
+| `index.html` | Accueil | Premier écran (titre, boutons et vidéo d'ambiance du studio en fond, sans son, avec bouton pause), deux entrées (immobilier / entreprise), carrousel des 3 visites filmées (Châtellerault, Château-Larcher, Poitiers), 5 prestations, déroulement d'un projet, le studio (titre « Révéler / ce qui vous rend / unique. », un style par ligne) et l'équipe, contact final en deux colonnes (titre à gauche, carte de Maxance et boutons à droite) |
 | `clients.html` | Réalisations | Portfolio immobilier : fiche Châtellerault (vidéo + photos), autres visites filmées et reportages photo, deux actions finales |
 | `formules.html` | Nos prestations | Menu cliquable des 5 familles (colonne collante à gauche sur ordinateur, barre de pastilles sous l'en-tête sur téléphone, rubrique lue mise en surbrillance), une fiche par offre avec son prix de départ et son bouton (immobilier : 3 offres + « Pour compléter votre reportage »), formulaire « Parlons de votre projet » (`#contact`) |
 | `mentions-legales.html` | — | Mentions légales et politique de confidentialité |
@@ -98,7 +98,7 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : aperçu validé le 15 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-15-decembre.zip` remis (site complet sans les 3 grandes vidéos). Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
+Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : aperçu validé le 15 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-15-decembre.zip` remis (site complet sans les 3 grandes vidéos). Mise à jour du 22 décembre 2026 (vidéo d'ambiance du studio en fond du premier écran à la place de la photo de l'enseigne ; la vidéo de Châtellerault quitte le premier écran mais reste dans le carrousel et dans Réalisations) : **aperçu en attente de validation**. Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
 
 ## Réseaux sociaux
 
@@ -163,22 +163,24 @@ Seuls des contenus dont la provenance est confirmée sont publiés : les reporta
 
 | Emplacement | Fichiers |
 | --- | --- |
-| Accueil, Réalisations — vidéo de Châtellerault (vignette de nuit / vignette vue aérienne) | `assets/videos/chatellerault.mp4`, `chatellerault-apercu-*.jpg`, `chatellerault-vue-aerienne-apercu-*.jpg` |
+| Accueil (carrousel), Réalisations — vidéo de Châtellerault (vignette de nuit / vignette vue aérienne) | `assets/videos/chatellerault.mp4`, `chatellerault-apercu-*.jpg`, `chatellerault-vue-aerienne-apercu-*.jpg` |
 | Accueil (carrousel), Réalisations — visites filmées de Château-Larcher (217 m²) et de Poitiers (longère, 181 m²) | `assets/videos/chateau-larcher.*`, `assets/videos/poitiers.*` |
 | Accueil — extraits animés du carrousel (4 s, sans son, 360 × 640, 170 à 350 Ko) | `assets/videos/chatellerault-extrait.mp4`, `chateau-larcher-extrait.mp4`, `poitiers-extrait.mp4` |
 | Accueil, Réalisations, Nos prestations — reportage photo de Châtellerault | `assets/img/annonces/chatellerault-1…5-*.jpg` |
 | Réalisations — reportages photo de Jaunay-Marigny (160 m²) et de Poitiers (maison de maître, 209 m²) | `assets/img/annonces/jaunay-marigny-*.jpg`, `assets/img/annonces/poitiers-*.jpg` |
-| Accueil — fond du premier écran (enseigne du studio, déjà floutée et adoucie dans le fichier) | `assets/img/photos/studio-enseigne-800.jpg`, `studio-enseigne-1600.jpg` |
+| Accueil — vidéo d'ambiance en fond du premier écran (matériel et enseigne du studio, 12 s en boucle, sans son ; ordinateur 1600 × 900, 2,3 Mo ; téléphone recadré 540 × 960, 1 Mo) et ses images fixes | `assets/videos/fond-accueil-1600.mp4`, `fond-accueil-540.mp4`, `fond-accueil-apercu-800.jpg`, `-1600.jpg`, `-540.jpg` |
 | Accueil — le studio (salle de rendez-vous) | `assets/img/photos/studio-salle-*.jpg` |
 | Accueil — l'équipe ; contact final et formulaire — portrait de Maxance | `assets/img/photos/equipe-*.jpg` |
 | Nos prestations — shooting (plateau du studio) | `assets/img/photos/studio-plateau-*.jpg` |
 | Nos prestations — fond du formulaire | `assets/img/photos/contact-fond-*.jpg` |
 
-Les vidéos (720 × 1280, H.264) ne se chargent qu'au clic ; avant, une vignette légère (360, 540 ou 720 px selon l'écran) s'affiche. Dans le carrousel de l'accueil, seul l'extrait animé du bien affiché se charge, et seulement quand le carrousel est à l'écran ; il ne se charge pas du tout si le visiteur a demandé moins d'animations ou active l'économiseur de données. Pour ajouter un bien au carrousel : liste `VISITES` du générateur de l'accueil, puis un extrait de 4 s créé avec `ffmpeg -ss <début> -t 4 -i video.mp4 -an -vf scale=360:640,fps=25 -c:v libx264 -crf 30 -movflags +faststart nom-extrait.mp4`. La vidéo de Poitiers (longère) et les photos de Poitiers (maison de maître) concernent **deux biens différents**, de même que Château-Larcher et Jaunay-Marigny : ne pas les regrouper.
+La vidéo d'ambiance de l'accueil démarre seule, sans son ; elle s'arrête quand elle sort de l'écran et le visiteur peut la mettre en pause (bouton rond en bas à droite). Si le visiteur a demandé moins d'animations, active l'économiseur de données ou n'a pas JavaScript, seule son image fixe s'affiche et la vidéo n'est pas téléchargée. Le voile sombre (plus marqué derrière le texte, plus léger à droite) a été réglé pour que le texte reste lisible sur chaque image du film ; pour changer de vidéo, garder des images sans texte lisible et refaire les deux versions avec `ffmpeg -i video.mov -an -vf fps=25,scale=1600:900 -c:v libx264 -crf 29 -movflags +faststart fond-accueil-1600.mp4` et `ffmpeg -i video.mov -an -vf fps=25,crop=ih*9/16:ih,scale=540:960 -c:v libx264 -crf 28 -movflags +faststart fond-accueil-540.mp4`.
+
+Les vidéos des mandats (720 × 1280, H.264) ne se chargent qu'au clic ; avant, une vignette légère (360, 540 ou 720 px selon l'écran) s'affiche. Dans le carrousel de l'accueil, seul l'extrait animé du bien affiché se charge, et seulement quand le carrousel est à l'écran ; il ne se charge pas du tout si le visiteur a demandé moins d'animations ou active l'économiseur de données. Pour ajouter un bien au carrousel : liste `VISITES` du générateur de l'accueil, puis un extrait de 4 s créé avec `ffmpeg -ss <début> -t 4 -i video.mp4 -an -vf scale=360:640,fps=25 -c:v libx264 -crf 30 -movflags +faststart nom-extrait.mp4`. La vidéo de Poitiers (longère) et les photos de Poitiers (maison de maître) concernent **deux biens différents**, de même que Château-Larcher et Jaunay-Marigny : ne pas les regrouper.
 
 Chaque photo de reportage existe en 400, 800 et 1500 px ; un clic ouvre la visionneuse plein écran. **Quand un bien est vendu**, son annonce disparaît d'efficity : retirez le lien « L'annonce » de sa fiche dans `clients.html`.
 
-**Mise en ligne** : le dossier `assets/videos` pèse près de 50 Mo. Une fois envoyé chez OVH, inutile de le renvoyer à chaque mise à jour, sauf quand une vignette ou un extrait change.
+**Mise en ligne** : le dossier `assets/videos` pèse près de 50 Mo. Une fois envoyé chez OVH, inutile de le renvoyer à chaque mise à jour, sauf quand une vignette, un extrait ou la vidéo d'ambiance de l'accueil change.
 
 ## Modifier les couleurs ou les textes
 

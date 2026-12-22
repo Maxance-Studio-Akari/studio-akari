@@ -326,6 +326,52 @@
   // (pas d'extrait si l'appareil demande moins d'animations ou d'économiser les données).
   // La vidéo complète, avec le son, ne se charge qu'au toucher du bouton de lecture.
 
+  /* ---------- Vidéo d'ambiance du premier écran (accueil) ----------
+     Film sans son, en boucle, chargé seulement si le visiteur n'a demandé ni moins
+     d'animations ni l'économie de données ; sinon l'image fixe reste affichée.
+     Version recadrée en hauteur pour téléphone, mise en pause hors de l'écran,
+     bouton pause / lecture pour le visiteur. */
+  function initHeroVideo() {
+    var film = document.querySelector('[data-hero-video]');
+    var toggle = document.querySelector('[data-hero-toggle]');
+    if (!film || !film.play) return;
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (reduced || saveData) return;
+    var wrap = film.parentNode;
+    var portrait = window.matchMedia && matchMedia('(orientation: portrait) and (max-width: 1023.98px)').matches;
+    var userPaused = false, visible = true;
+
+    film.muted = true;
+    film.src = (portrait && film.getAttribute('data-src-portrait')) || film.getAttribute('data-src');
+    film.addEventListener('playing', function () {
+      wrap.classList.add('is-playing');
+      if (toggle) toggle.hidden = false;
+    });
+    function play() { var pr = film.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function setPaused(paused) {
+      userPaused = paused;
+      if (toggle) {
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.setAttribute('aria-label', paused ? "Relancer la vidéo d'ambiance" : "Mettre en pause la vidéo d'ambiance");
+      }
+      if (paused) film.pause(); else if (visible) play();
+    }
+    if (toggle) {
+      toggle.setAttribute('aria-pressed', 'false');
+      toggle.addEventListener('click', function () { setPaused(!userPaused); });
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting;
+        if (!visible) film.pause(); else if (!userPaused) play();
+      }, { threshold: 0.05 }).observe(wrap);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) film.pause(); else if (visible && !userPaused) play();
+    });
+    play();
+  }
+
   function initShowcase() {
     var root = document.querySelector('[data-showcase]');
     if (!root) return;
@@ -538,6 +584,7 @@
     initReveal();
     initMedia();
     if (!reduced) initSpotlight();
+    initHeroVideo();
     initReels();
     initShowcase();
     initCatalogue();

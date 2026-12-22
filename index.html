@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261215-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
   <script>
     (function (d) {
       var c = d.documentElement.classList;
@@ -32,7 +32,7 @@
       setTimeout(function () { if (!window.__akari) c.remove('motion', 'js'); }, 4000);
     })(document);
   </script>
-  <script src="assets/js/main.js?v=20261215-1" defer></script>
+  <script src="assets/js/main.js?v=20261222-1" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -87,12 +87,16 @@
   </header>
 
   <main id="contenu">
-    <!-- 01 Premier écran : promesse, boutons et vraie vidéo du studio -->
+    <!-- 01 Premier écran : promesse et boutons sur la vidéo d'ambiance du studio -->
     <section class="hero hero--home" data-spotlight data-intro aria-labelledby="hero-titre">
-      <div class="hero-photo" aria-hidden="true">
-        <img src="assets/img/photos/studio-enseigne-800.jpg" srcset="assets/img/photos/studio-enseigne-800.jpg 800w, assets/img/photos/studio-enseigne-1600.jpg 1600w" sizes="100vw" width="1600" height="1280" alt="" decoding="async">
+      <!-- Vidéo d'ambiance du studio en fond : image fixe d'abord, film sans son chargé ensuite par main.js -->
+      <div class="hero-video" aria-hidden="true">
+        <picture>
+          <source media="(orientation: portrait) and (max-width: 1023.98px)" srcset="assets/videos/fond-accueil-apercu-540.jpg" width="540" height="960">
+          <img class="hero-video__poster" src="assets/videos/fond-accueil-apercu-800.jpg" srcset="assets/videos/fond-accueil-apercu-800.jpg 800w, assets/videos/fond-accueil-apercu-1600.jpg 1600w" sizes="100vw" width="1600" height="900" alt="" decoding="async" fetchpriority="high">
+        </picture>
+        <video class="hero-video__film" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" data-hero-video data-src-portrait="assets/videos/fond-accueil-540.mp4" data-src="assets/videos/fond-accueil-1600.mp4"></video>
       </div>
-      <div class="glows glows--hero" aria-hidden="true"><span></span><span></span></div>
       <div class="spotlight" aria-hidden="true"></div>
       <div class="container hero-home">
         <div class="hero-home__text">
@@ -108,22 +112,8 @@
             <a class="btn btn--ghost" href="clients.html">Voir nos réalisations</a>
           </div>
         </div>
-        <figure class="hero-home__media" data-reveal="up" data-delay="300">
-            <div class="reel reel--hero">
-              <div class="reel__frame">
-                <video class="reel__video" controls playsinline preload="none" width="720" height="1280" aria-label="Vidéo : visite filmée d’une maison rénovée à Châtellerault">
-                  <source src="assets/videos/chatellerault.mp4" type="video/mp4">
-                </video>
-                <img class="reel__poster" src="assets/videos/chatellerault-apercu-540.jpg" srcset="assets/videos/chatellerault-apercu-360.jpg 360w, assets/videos/chatellerault-apercu-540.jpg 540w, assets/videos/chatellerault-apercu-720.jpg 720w" sizes="(min-width: 960px) 320px, 64vw" width="720" height="1280" alt="" fetchpriority="high">
-                <button class="reel__play" type="button" aria-label="Lire la vidéo : visite filmée d’une maison rénovée à Châtellerault">
-                  <span class="reel__icon" aria-hidden="true"></span>
-                  <span class="reel__duration">0:57</span>
-                </button>
-              </div>
-            </div>
-          <figcaption class="hero-home__caption"><strong>Châtellerault</strong> — visite filmée d'une maison rénovée de 251&nbsp;m². Réalisé par Studio Akari pour Morgan Louis-Eugène, conseiller immobilier du réseau efficity.</figcaption>
-        </figure>
       </div>
+      <button class="hero-video__toggle" type="button" data-hero-toggle aria-label="Mettre en pause la vidéo d'ambiance" hidden><span class="hero-video__icon" aria-hidden="true"></span></button>
     </section>
 
     <!-- Bandeau des savoir-faire -->
