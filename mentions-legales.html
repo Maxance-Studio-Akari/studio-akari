@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-2">
   <script>
     (function (d) {
       var c = d.documentElement.classList;
@@ -22,7 +22,8 @@
       setTimeout(function () { if (!window.__akari) c.remove('motion', 'js'); }, 4000);
     })(document);
   </script>
-  <script src="assets/js/main.js?v=20261222-1" defer></script>
+  <script src="assets/js/main.js?v=20261222-2" defer></script>
+  <script src="assets/js/audience.js?v=20261222-2" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -90,6 +91,7 @@
           <h2 id="confidentialite">Politique de confidentialité</h2>
           <h3>Données collectées</h3>
           <p>Le site ne recueille des données personnelles que lorsque vous remplissez le formulaire «&nbsp;Parlons de votre projet&nbsp;»&nbsp;: votre prénom, votre numéro de téléphone, votre adresse e-mail si vous choisissez d'être contacté par e-mail, la prestation qui vous intéresse et, si vous le souhaitez, quelques mots sur votre projet.</p>
+          <p>Si vous l'acceptez, des données de navigation sont aussi mesurées par Google Analytics (voir «&nbsp;<a href="#cookies">Cookies et mesure d'audience</a>&nbsp;» ci-dessous).</p>
 
           <h3>Finalité et base légale</h3>
           <p>Ces informations servent uniquement à répondre à votre demande&nbsp;: vous rappeler ou vous écrire, préciser votre besoin et vous adresser un devis. Elles sont traitées pour donner suite à votre demande, au titre des mesures précontractuelles prises à votre demande. Elles ne sont transmises à aucun outil de mesure d'audience ni de publicité.</p>
@@ -97,6 +99,7 @@
           <h3>Destinataires</h3>
           <p>Vos données sont destinées exclusivement à Studio Akari. Elles ne sont ni vendues, ni cédées à des tiers.</p>
           <p>Le formulaire est acheminé jusqu'à notre messagerie par le service <a href="https://formspree.io" target="_blank" rel="noopener">Formspree</a>, qui agit en tant que sous-traitant. Ce prestataire étant établi aux États-Unis, les informations que vous saisissez transitent par des serveurs situés hors de l'Union européenne.</p>
+          <p>Si vous acceptez la mesure d'audience, les statistiques de visite sont traitées par Google (voir ci-dessous). Les informations saisies dans le formulaire ne lui sont jamais transmises.</p>
 
           <h3>Durée de conservation</h3>
           <p>Les données sont conservées pendant la durée nécessaire au traitement de votre demande, puis au maximum 3 ans à compter de notre dernier échange, sauf si un contrat est conclu.</p>
@@ -104,8 +107,11 @@
           <h3>Vos droits</h3>
           <p>Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous disposez d'un droit d'accès, de rectification, d'effacement, d'opposition, de limitation et de portabilité de vos données. Pour l'exercer, écrivez à <a href="mailto:contact@studio-akari.fr">contact@studio-akari.fr</a>. Vous pouvez également introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">www.cnil.fr</a>).</p>
 
-          <h3>Cookies et mesure d'audience</h3>
-          <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices de caractères et les photographies sont hébergées avec le site : la navigation ne transmet aucune donnée à des services tiers.</p>
+          <h3 id="cookies">Cookies et mesure d'audience</h3>
+          <p>Pour savoir combien de personnes visitent le site, quelles pages sont consultées et d'où viennent les visiteurs (moteur de recherche, réseaux sociaux…), nous utilisons <strong>Google Analytics</strong>, service de Google Ireland Limited, <strong>uniquement si vous l'acceptez</strong> dans le bandeau affiché lors de votre première visite. Sans votre accord, aucun cookie n'est déposé et aucune donnée n'est envoyée à Google.</p>
+          <p>Si vous acceptez, Google Analytics dépose deux cookies (<code>_ga</code> et <code>_ga_RLGWEF6Z59</code>), conservés 13 mois au plus, et mesure les pages vues, la provenance des visites, le type d'appareil et la région approximative, ainsi que les clics sur notre numéro de téléphone, notre adresse e-mail, les boutons menant au formulaire et l'envoi d'une demande. Il ne reçoit jamais votre prénom, votre numéro, votre adresse e-mail ni votre message. Les données de mesure sont conservées 14 mois. Les signaux publicitaires de Google sont désactivés. Google pouvant traiter ces données aux États-Unis, ce transfert est encadré par les garanties prévues par le RGPD.</p>
+          <p>Votre choix est conservé 6 mois dans votre navigateur, puis vous est redemandé. Vous pouvez le modifier à tout moment&nbsp;: <button type="button" class="legal__cookies" data-audience-open hidden>Gérer les cookies</button><noscript>sans JavaScript, aucune mesure d'audience n'a lieu.</noscript></p>
+          <p>Les polices de caractères, les photographies et les vidéos sont hébergées avec le site.</p>
         </div>
       </div>
     </section>
@@ -147,6 +153,7 @@
         <div class="site-footer__legal">
           <a href="mentions-legales.html">Mentions légales</a>
           <a href="mentions-legales.html#confidentialite">Confidentialité</a>
+          <button type="button" class="site-footer__cookies" data-audience-open hidden>Gérer les cookies</button>
         </div>
       </div>
     </div>

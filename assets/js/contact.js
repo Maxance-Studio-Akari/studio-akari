@@ -222,7 +222,12 @@
     submitBtn.textContent = 'Envoi en cours…';
     fetch(endpoint, { method: 'POST', body: payload(), headers: { Accept: 'application/json' } })
       .then(function (res) {
-        if (res.ok) return showSuccess();
+        if (res.ok) {
+          // Pour la mesure d'audience (si le visiteur l'a acceptée) : prestation et mode seulement, jamais les coordonnées
+          var opt = select.options[select.selectedIndex];
+          try { document.dispatchEvent(new CustomEvent('akari:demande', { detail: { projet: (opt && opt.getAttribute('data-key')) || 'non-precise', mode: mode === 'call' ? 'rappel' : 'email' } })); } catch (err) {}
+          return showSuccess();
+        }
         return res.json().catch(function () { return {}; }).then(function (body) {
           // Formspree signale une adresse refusée : on l'indique sous le champ.
           var badEmail = (body.errors || []).some(function (er) { return er.field === 'email'; });

@@ -90,6 +90,7 @@ assets/
   css/style.css      Toute la mise en forme (couleurs de la charte en haut du fichier)
   js/main.js         Menu mobile, barre de progression, animations, vidéos, visionneuse photo
   js/contact.js      Formulaire « Parlons de votre projet » (page formules.html uniquement)
+  js/audience.js     Bandeau cookies et mesure d'audience Google Analytics (seulement après accord)
   fonts/             Polices Archivo et Noto Serif JP, hébergées avec le site
   img/               Logo, icônes et image de partage sur les réseaux sociaux
 .htaccess            Réglages du serveur OVH : https, redirection www, page 404, cache
@@ -98,7 +99,33 @@ favicon.ico, robots.txt, sitemap.xml, site.webmanifest
 
 ## État du site
 
-Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : aperçu validé le 15 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-15-decembre.zip` remis (site complet sans les 3 grandes vidéos). Mise à jour du 22 décembre 2026 (vidéo d'ambiance du studio en fond du premier écran à la place de la photo de l'enseigne ; la vidéo de Châtellerault quitte le premier écran mais reste dans le carrousel et dans Réalisations) : aperçu validé le 22 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-22-decembre.zip` remis (site complet sans les 3 grandes vidéos ; à supprimer sur le serveur : `studio-enseigne-800.jpg` et `studio-enseigne-1600.jpg`). Aucun outil de mesure d'audience n'est installé (pas de cookies) : le suivi des clics et des envois n'est donc pas mesuré sur le site ; l'indicateur fiable est le nombre de demandes reçues sur `contact@studio-akari.fr` / dans Formspree.
+Aperçu validé le 10 décembre 2026 (nouvelle grille tarifaire), puis le 11 décembre 2026 (carrousel des 3 visites filmées sur l'accueil). Mise à jour du 15 décembre 2026 (nouveau numéro, photo du studio en fond de l'accueil, titre du studio, contact horizontal, affichage des Réalisations, menu de la page Nos prestations, contrôle d'affichage de 320 à 1920 px) : aperçu validé le 15 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-15-decembre.zip` remis (site complet sans les 3 grandes vidéos). Mise à jour du 22 décembre 2026 (vidéo d'ambiance du studio en fond du premier écran à la place de la photo de l'enseigne ; la vidéo de Châtellerault quitte le premier écran mais reste dans le carrousel et dans Réalisations) : aperçu validé le 22 décembre 2026, paquet de mise en ligne `studio-akari-mise-a-jour-22-decembre.zip` remis (site complet sans les 3 grandes vidéos ; à supprimer sur le serveur : `studio-enseigne-800.jpg` et `studio-enseigne-1600.jpg`). Mesure d'audience Google Analytics avec bandeau de consentement (voir plus bas) : **aperçu en attente de validation**.
+
+## Mesure d'audience (Google Analytics)
+
+Le site utilise **Google Analytics 4** (propriété « studio-akari.fr », ID de mesure `G-RLGWEF6Z59`, défini en haut de `assets/js/audience.js`), **uniquement si le visiteur l'accepte**, comme l'exige la CNIL :
+
+- À la première visite, un bandeau propose « Refuser » ou « Accepter » (même taille, même style). Tant que le visiteur n'a pas accepté, aucun script Google n'est chargé et aucun cookie n'est déposé. Son choix est gardé 6 mois, puis redemandé. Il peut changer d'avis à tout moment avec « Gérer les cookies » (bas de chaque page et mentions légales) ; refuser après avoir accepté efface les cookies `_ga`.
+- Réglages : signaux Google et publicité désactivés, cookies limités à 13 mois. Dans Google Analytics, régler la conservation des données sur 14 mois (Admin → Collecte et modification des données → Conservation des données).
+- Les visiteurs qui refusent ne sont pas comptés : les chiffres sont donc un peu en dessous de la réalité. Les demandes reçues dans Formspree restent l'indicateur le plus sûr.
+
+Ce qui est mesuré, en plus des pages vues et de la provenance des visites (événements visibles dans Rapports → Engagement → Événements) :
+
+| Événement | Quand | Précisions envoyées |
+| --- | --- | --- |
+| `generate_lead` | une demande est bien envoyée par le formulaire | `projet` (ex. `video-immobiliere`), `mode` (`rappel` ou `email`) |
+| `clic_telephone` | clic sur le numéro | `emplacement` (en-tête, menu mobile, pied de page, page…) |
+| `clic_email` | clic sur l'adresse e-mail | `emplacement` |
+| `clic_contact` | clic sur un bouton menant au formulaire | `emplacement`, `bouton` (texte du bouton), `projet` |
+
+Jamais de prénom, de numéro, d'adresse e-mail ni de message : ces informations ne vont qu'à Formspree.
+
+Dans Google Analytics :
+- **Événements clés** : Admin → Événements → activer « Marquer comme événement clé » pour `generate_lead` et `clic_telephone` (ils apparaissent après leur premier déclenchement).
+- **Voir les précisions** (`projet`, `emplacement`, `bouton`, `mode`) dans les rapports : Admin → Définitions personnalisées → Créer une dimension personnalisée (portée « Événement ») pour chacune.
+- **Search Console** : Admin → Associations de produits → Search Console, pour voir les recherches Google qui mènent au site.
+
+**Liens depuis les réseaux sociaux** : pour savoir quel réseau amène des visites, ajouter des paramètres UTM aux liens publiés, par exemple `https://studio-akari.fr/?utm_source=instagram&utm_medium=social&utm_campaign=bio` (remplacer `instagram` par `facebook`, `tiktok` ou `linkedin`, et `bio` par le nom de la publication ou de la campagne). Cela fonctionne aussi avec les liens directs ci-dessus, en plaçant les paramètres avant le `#` : `https://studio-akari.fr/clients.html?utm_source=instagram&utm_medium=social&utm_campaign=chatellerault#chatellerault`.
 
 ## Réseaux sociaux
 

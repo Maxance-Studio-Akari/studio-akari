@@ -1832,7 +1832,63 @@ a:hover { color: var(--gold); }
   font-size: 13px;
   color: var(--muted);
 }
-.site-footer__legal { display: flex; gap: 24px; }
+.site-footer__legal { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+/* « Gérer les cookies » : bouton présenté comme les liens voisins */
+.site-footer__cookies,
+.legal__cookies { padding: 0; border: 0; background: none; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.site-footer__cookies { text-decoration: none; }
+.site-footer__cookies:hover { color: var(--gold); }
+.legal__cookies { color: var(--gold); }
+.site-footer__cookies[hidden], .legal__cookies[hidden] { display: none; }
+
+/* ---------- Bandeau de mesure d'audience (Google Analytics, seulement avec accord) ---------- */
+
+.consent {
+  position: fixed;
+  z-index: 45;
+  left: 16px;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  max-width: 440px;
+  padding: 20px 22px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  background: rgba(26, 26, 26, 0.96);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  color: var(--white);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.consent.is-open { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .consent { transition: none; transform: none; } }
+@media (min-width: 700px) { .consent { left: 24px; bottom: max(24px, env(safe-area-inset-bottom)); } }
+/* Grand écran : à droite, sur la vidéo, pour ne jamais cacher le texte ni les boutons de l'accueil */
+@media (min-width: 1024px) { .consent { left: auto; right: 24px; } }
+@media (min-width: 1024px) and (max-width: 1179.98px) { .consent { max-width: 372px; } }
+.consent__title { margin: 0; font-family: var(--font-display); font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+.consent__text,
+.consent__current { margin: 8px 0 0; font-size: 14px; line-height: 1.55; color: var(--muted); text-wrap: pretty; }
+.consent__text a { color: var(--white); text-decoration: underline; text-underline-offset: 3px; }
+.consent__text a:hover { color: var(--gold); }
+.consent__actions { display: flex; gap: 10px; margin-top: 16px; }
+.consent__btn {
+  flex: 1 1 0;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s, color .2s, background-color .2s;
+}
+.consent__btn:hover { border-color: var(--gold); color: var(--gold); }
 
 /* ---------- Mentions légales ---------- */
 

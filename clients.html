@@ -22,7 +22,7 @@
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261222-1">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261222-2">
   <script>
     (function (d) {
       var c = d.documentElement.classList;
@@ -32,7 +32,8 @@
       setTimeout(function () { if (!window.__akari) c.remove('motion', 'js'); }, 4000);
     })(document);
   </script>
-  <script src="assets/js/main.js?v=20261222-1" defer></script>
+  <script src="assets/js/main.js?v=20261222-2" defer></script>
+  <script src="assets/js/audience.js?v=20261222-2" defer></script>
   <script>
     if (location.hash === '#entreprises') location.replace('formules.html#entreprises');
   </script>
@@ -317,6 +318,7 @@
         <div class="site-footer__legal">
           <a href="mentions-legales.html">Mentions légales</a>
           <a href="mentions-legales.html#confidentialite">Confidentialité</a>
+          <button type="button" class="site-footer__cookies" data-audience-open hidden>Gérer les cookies</button>
         </div>
       </div>
     </div>
